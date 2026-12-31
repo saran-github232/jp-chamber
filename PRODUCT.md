@@ -36,11 +36,11 @@ Provide clear, approachable general legal information for JP Law Chamber (Pendur
 - **Undecided / pending confirmation:**
   - Final verified daily consultation hours (currently keeps "confirm before visiting" notice).
   - Bar Council of India **Rule 36** enrolment details (enrolment number, enrolment date, State Bar Council, Bar Association memberships — not provided; must NOT be fabricated).
-  - Formal advocate approval on keeping or removing on-page Google review excerpts/superlative quotes under BCI Rule 36.
+  - Formal advocate approval on keeping client testimonials off-page under BCI Rule 36 (currently displays a Rule-36-safe official Google listing link card with zero reproduced quotes).
   - Confirmation of Instagram handle (`@_johnprasad_`) as the official chamber social account (currently linked from public directory results).
-  - Third-party website credit removed from the public footer; repository licensed under MIT (`LICENSE`). Original `public/images/ma-innovex-logo.png` remains untouched on disk for archival safety.
+  - Third-party website credit removed from the public footer; repository licensed under MIT (`LICENSE`) with **© GenZLabs** maker seal signature in footer. Original `public/images/ma-innovex-logo.png` remains untouched on disk for archival safety.
   - Final publication permissions and captions for gallery photographs featuring other individuals.
-  - Official chamber email address and final custom production domain (none currently confirmed; canonical/OG/sitemap temporarily reference `https://jp-law-chambars.vercel.app/`).
+  - Official chamber email address and final custom production domain (none currently confirmed; canonical/OG/sitemap currently point to `https://saran-github232.github.io/jp-chamber/`).
 
 ## Brand Commitments
 - **Chamber & Principal:** JP Law Chamber — Advocate G. John Prasad (`PhD in Psychology`).
@@ -50,7 +50,7 @@ Provide clear, approachable general legal information for JP Law Chamber (Pendur
 
 ## Evidence on Hand
 - **Local imagery (`public/images/`):** 28 gallery photographs (after explicit removal of `gallery-05.jpg` per user request), `advocate-john-prasad.jpg`, `ma-innovex-logo.png`, and `public/favicon.svg`.
-- **Google review excerpts:** 3 visitor review excerpts captured from the original chamber website (`B Joshna`, `Advanced dental care Soujanya nursing...`, `Yeddu Joshna`), linked to the official Google Business Profile for full context.
+- **Google Business Profile link:** Official listing URL verified from the original chamber site. On-page review quotes were removed for stricter Bar Council of India Rule 36 alignment; visitors are directed to Google directly.
 - **Absences not to fabricate:** No verified aggregate star count from API, no published email address, no fee schedule, no case win-rate statistics, and no confirmed fixed closing hour.
 
 ## Product Principles

@@ -22,7 +22,12 @@
 | Hard-coded hexes in TSX | 329 occurrences (29 unique) | 329 occurrences | **6** *(WebGL `THREE.Color` shader values only; **0** Tailwind hex classes)* |
 | `transition-all` declarations | 19 | 19 | **0** |
 | Gallery photo payload | 24.6 MB (28 full originals) | 4.2 MB + 216 KB thumbs | **4.2 MB + 216 KB thumbs** |
-| Three.js bundle strategy | Eager `536 KB` load | Eager `536 KB` load | **Lazy-loaded chunk (`5.3 KB` wrapper + `536 KB` vendor; skipped under `prefers-reduced-motion`)** |
+| Three.js / WebGL bundle | Eager `536 KB` load | Lazy-loaded `536 KB` | **Removed completely** *(pure CSS ambient light + GSAP ScrollTrigger depth; `index` JS `314.38 kB` / `90.16 kB` gzip)* |
+| Hard-coded hexes in TSX | 329 occurrences (29 unique) | 329 occurrences | **`0` raw Tailwind hex classes** |
+| Sub-11px classes (`text-[0..10px]`) | Present | Present | **`0`** *(all buttons standardized to `min-h-[44px]`)* |
+| `npm audit --audit-level=low` | — | — | **`0` vulnerabilities** |
+| `missingImgs` / `missingAlt` / `brokenHashes` | — | — | **`0` / `0` / `0`** *(56/56 image paths verified)* |
+| `LIVE GH PAGES` check | — | — | **Action Required:** Repo Pages Source still serves `src="/src/main.tsx"` — switch **Settings → Pages → Source** to **GitHub Actions** |
 | `measure optical` @ `1440×900` | 0 findings | 0 findings | **0 findings (387 elements, 55 pairs)** |
 | Console warnings / page errors | 1 (`THREE.Clock` deprecated) / 0 | **0 / 0** | **0 / 0** |
 

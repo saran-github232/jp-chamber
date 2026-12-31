@@ -226,7 +226,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                         role="tab"
                         aria-selected={active}
                         onClick={() => setViewIdx(i)}
-                        className={`min-w-0 rounded-full px-1 sm:px-2.5 py-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.11em] transition-colors cursor-pointer min-h-[38px] flex items-center justify-center ${
+                        className={`min-w-0 rounded-full px-1.5 sm:px-2.5 py-2 text-[11px] font-sans font-medium uppercase tracking-[0.04em] sm:tracking-[0.09em] transition-colors cursor-pointer min-h-[44px] flex items-center justify-center ${
                           active
                             ? 'bg-brass text-emerald-deep font-semibold'
                             : 'bg-emerald-rich/55 text-mint-soft hover:text-brass-pale hover:bg-emerald-rich'
@@ -258,7 +258,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
           <button
             type="button"
             onClick={() => onNavigate('about')}
-            className="hidden lg:inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-brass-pale hover:text-white transition-colors cursor-pointer min-h-[40px]"
+            className="hidden lg:inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-brass-pale hover:text-white transition-colors cursor-pointer min-h-[44px]"
           >
             Continue reading
             <ArrowDown size={14} weight="bold" aria-hidden="true" />

@@ -174,7 +174,7 @@ export function Navbar({ onNavigate }: { onNavigate: (id: string) => void }) {
                   href={`#${item.id}`}
                   aria-current={active ? 'location' : undefined}
                   onClick={(e) => handleAnchorClick(e, item.id)}
-                  className={`px-3.5 py-2 text-[13px] font-medium rounded-full transition-colors whitespace-nowrap min-h-[40px] inline-flex items-center ${
+                  className={`px-3.5 py-2 text-[13px] font-medium rounded-full transition-colors whitespace-nowrap min-h-[44px] inline-flex items-center ${
                     active
                       ? 'bg-emerald-deep/8 text-emerald-deep font-semibold'
                       : 'text-ink-secondary hover:text-emerald-deep hover:bg-emerald-deep/5'

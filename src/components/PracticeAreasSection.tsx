@@ -152,7 +152,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                     setActiveCategory('Family & matrimonial matters');
                     setSearchQuery('');
                   }}
-                  className="text-xs font-semibold text-brass-deep underline underline-offset-4 hover:text-emerald-deep cursor-pointer min-h-[40px]"
+                  className="text-xs font-semibold text-brass-deep underline underline-offset-4 hover:text-emerald-deep cursor-pointer min-h-[44px]"
                 >
                   Reset
                 </button>
@@ -179,7 +179,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                   setActiveCategory(category);
                   setExpandedId(null);
                 }}
-                className={`px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-[background-color,color,border-color] duration-300 ease-chamber cursor-pointer border min-h-[42px] ${
+                className={`px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-[background-color,color,border-color] duration-300 ease-chamber cursor-pointer border min-h-[44px] ${
                   active
                     ? 'bg-emerald-deep text-parchment border-emerald-deep'
                     : 'bg-surface/80 text-ink-secondary border-parchment-border hover:border-brass-border hover:text-emerald-deep'
@@ -288,7 +288,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                           <button
                             type="button"
                             onClick={() => onSelectService(area.title)}
-                            className="inline-flex items-center gap-2 rounded-full bg-emerald-deep text-parchment px-4 py-2.5 text-xs font-semibold tracking-[0.06em] hover:bg-emerald-rich transition-colors cursor-pointer min-h-[42px]"
+                            className="inline-flex items-center gap-2 rounded-full bg-emerald-deep text-parchment px-4 py-2.5 text-xs font-semibold tracking-[0.06em] hover:bg-emerald-rich transition-colors cursor-pointer min-h-[44px]"
                           >
                             Prepare enquiry
                             <ArrowRight size={13} weight="bold" aria-hidden="true" />
@@ -298,7 +298,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Ask about ${area.title} on WhatsApp`}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-brass-border/60 bg-surface px-4 py-2.5 text-xs font-semibold text-emerald-deep hover:bg-brass hover:border-brass transition-colors min-h-[42px]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-brass-border/60 bg-surface px-4 py-2.5 text-xs font-semibold text-emerald-deep hover:bg-brass hover:border-brass transition-colors min-h-[44px]"
                           >
                             <WhatsappLogo size={15} weight="fill" aria-hidden="true" />
                             WhatsApp
