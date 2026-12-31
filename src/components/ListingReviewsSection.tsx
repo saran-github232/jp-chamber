@@ -109,6 +109,8 @@ export function ListingReviewsSection() {
                     title="Map of JP Law Chamber, Opposite Rythu Bazaar, Pendurthi"
                     src={CHAMBER.mapEmbedUrl}
                     loading="lazy"
+                    sandbox="allow-scripts allow-same-origin allow-popups"
+                    referrerPolicy="no-referrer-when-downgrade"
                     className={`w-full h-full border-0 ${
                       mapInteractive ? 'pointer-events-auto' : 'pointer-events-none'
                     }`}

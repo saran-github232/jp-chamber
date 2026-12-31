@@ -79,9 +79,30 @@ export function ContactSection({ selectedService, selectedNonce }: ContactSectio
   const [form, setForm] = useState<DraftState>(() => {
     try {
       const saved = sessionStorage.getItem(DRAFT_STORAGE_KEY);
-      if (saved) return { ...EMPTY_DRAFT, ...JSON.parse(saved) };
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const rec = parsed as Record<string, unknown>;
+          const str = (key: keyof DraftState, max = 200): string =>
+            typeof rec[key] === 'string' ? rec[key].slice(0, max) : EMPTY_DRAFT[key];
+          const modeRaw = str('consultationMode', 60);
+          const mode = (CONSULTATION_MODES as readonly string[]).includes(modeRaw)
+            ? modeRaw
+            : CONSULTATION_MODES[0];
+          return {
+            fullName: str('fullName', 120),
+            mobile: str('mobile', 25),
+            email: str('email', 160),
+            service: str('service', 120),
+            consultationMode: mode,
+            preferredDate: str('preferredDate', 12),
+            preferredTime: str('preferredTime', 20),
+            description: str('description', MAX_DESC_LENGTH),
+          };
+        }
+      }
     } catch {
-      // sessionStorage unavailable
+      // sessionStorage unavailable or malformed
     }
     return EMPTY_DRAFT;
   });
@@ -232,6 +253,9 @@ export function ContactSection({ selectedService, selectedNonce }: ContactSectio
 
     const message = lines.join('\n');
     const waUrl = buildWhatsAppUrl(message);
+    if (!waUrl.startsWith('https://wa.me/')) {
+      return;
+    }
     if (waUrl.length > 3800) {
       setErrors({
         description:

@@ -88,7 +88,18 @@ Edit the `@theme` block inside **`src/index.css`**. All components reference sem
 - Non-sensitive form inputs persist in `sessionStorage` (tab-scoped, cleared on reset) and are never sent to any server.
 - To connect a future email/CRM backend (e.g., Formspree or custom API), replace the `window.open(waUrl, ...)` handler in `src/components/ContactSection.tsx` with a real fetch call and explicit server error handling.
 
-## 8. How to Upload to Hostinger (`public_html`)
+## 8. Deploy to GitHub Pages (Live Client Preview)
+
+The repository includes an automated GitHub Actions workflow at `.github/workflows/deploy.yml` and uses `base: './'` in `vite.config.ts` so all built assets, fonts, images, and lazy chunks resolve correctly under the `/jp-chamber/` subpath (avoiding the white screen caused by serving unbuilt `/src/main.tsx` or root-absolute paths).
+
+1. Open **GitHub → Repository Settings → Pages** (`https://github.com/saran-github232/jp-chamber/settings/pages`).
+2. Under **Build and deployment → Source**, choose **GitHub Actions** (do *not* deploy from the raw `main` branch).
+3. Push to `main` (or trigger **Actions → Deploy to GitHub Pages → Run workflow**).
+4. Once green, the site is live at:
+   `https://saran-github232.github.io/jp-chamber/`
+5. Hard-refresh (`Ctrl + Shift + R`) if your browser cached an earlier blank response.
+
+## 9. How to Upload to Hostinger (`public_html`)
 
 1. Run `npm run build` locally to generate the static `dist/` folder.
 2. Log in to **Hostinger hPanel → Websites → File Manager**.
@@ -96,14 +107,32 @@ Edit the `@theme` block inside **`src/index.css`**. All components reference sem
 4. Upload the **contents** of `dist/` (not the `dist` folder itself) directly into `public_html/`:
    - `index.html`
    - `favicon.svg`
+   - `.nojekyll` (optional on Hostinger, used by GitHub Pages)
    - `robots.txt`
    - `sitemap.xml`
    - `assets/`
    - `images/`
 5. Ensure HTTPS/SSL is enabled in Hostinger, then update `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, `robots.txt`, and `sitemap.xml` to your final live domain and rebuild.
-6. Test the live URL on both mobile and desktop (`/` loads cleanly; anchors `#about`, `#services`, `#contact` work smoothly).
+6. Optional recommended `.htaccess` security headers inside `public_html/`:
+   ```apache
+   <IfModule mod_headers.c>
+     Header always set X-Content-Type-Options "nosniff"
+     Header always set X-Frame-Options "SAMEORIGIN"
+     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+   </IfModule>
+   ```
+7. Test the live URL on both mobile and desktop (`/` loads cleanly; anchors `#about`, `#services`, `#contact` work smoothly).
 
-## 9. Maintenance Checklist
+## 10. Security Hardening Summary
+
+- **Zero backend / zero stored PII:** Enquiry drafts stay strictly in `sessionStorage` (tab-scoped, type-validated on read) and open WhatsApp manually via `https://wa.me/`.
+- **Strict Content Security Policy & Referrer Policy:** Configured via `<meta>` tags in `index.html` (`script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self' https://wa.me`, `frame-src https://www.openstreetmap.org`).
+- **Sandboxed Map Embed:** OpenStreetMap `<iframe>` uses `sandbox="allow-scripts allow-same-origin allow-popups"` and `referrerPolicy="no-referrer-when-downgrade"`.
+- **Safe External Links & Clean Dependencies:** All `target="_blank"` links use `rel="noopener noreferrer"`; `0` dangerous DOM sinks (`dangerouslySetInnerHTML`/`innerHTML`/`eval`); `npm audit` reports **`0` vulnerabilities**.
+
+## 11. Maintenance Checklist
 
 - Confirm daily consultation hours, official email address, and Bar Council enrolment details with Advocate G. John Prasad and update `src/data/chamberData.ts`.
 - Complete Advocate G. John Prasad's formal review of public Google review excerpts and gallery permissions under **Bar Council of India Rule 36**.
