@@ -78,6 +78,27 @@
     opacity: 1;
   }
 
+  /* High-contrast text selection on both light sand linen and dark espresso surfaces */
+  ::selection {
+    background-color: var(--color-brass-pale);
+    color: var(--color-emerald-abyss);
+  }
+
+  ::-moz-selection {
+    background-color: var(--color-brass-pale);
+    color: var(--color-emerald-abyss);
+  }
+
+  .surface-dark ::selection {
+    background-color: var(--color-brass-pale);
+    color: var(--color-emerald-abyss);
+  }
+
+  .surface-dark ::-moz-selection {
+    background-color: var(--color-brass-pale);
+    color: var(--color-emerald-abyss);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-emerald-deep);
     outline-offset: 2px;
