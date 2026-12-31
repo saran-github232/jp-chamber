@@ -138,3 +138,9 @@ The repository includes an automated GitHub Actions workflow at `.github/workflo
 - Complete Advocate G. John Prasad's formal review of public Google review excerpts and gallery permissions under **Bar Council of India Rule 36**.
 - Periodically run `npm audit` and `npm run build` before publishing updates.
 - Do not add fabricated ratings, win rates, or legal advice statements.
+
+## 12. License
+
+This project is licensed under the [MIT License](./LICENSE) — Copyright (c) 2026 `saran-github232` — JP Law Chamber (Advocate G. John Prasad), `https://saran-github232.github.io/jp-chamber/`.
+
+> **Note:** Website content, photographs, and legal particulars remain subject to the chamber's permissions and **Bar Council of India Rule 36** notice.

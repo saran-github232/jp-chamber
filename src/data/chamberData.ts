@@ -24,10 +24,8 @@
     'https://www.openstreetmap.org/export/embed.html?bbox=83.2025%2C17.8055%2C83.2138%2C17.8131&layer=mapnik&marker=17.8093085%2C83.2081645',
   hoursNote:
     'Consultation hours vary and are not listed online. Please call or message on WhatsApp to confirm timing before visiting in person or requesting a phone/online discussion.',
-  credit: {
-    name: 'MA Innovex Technology',
-    url: 'https://mainnovextechnologies.lovable.app/',
-  },
+  licenseUrl: 'https://github.com/saran-github232/jp-chamber/blob/main/LICENSE',
+  siteUrl: 'https://saran-github232.github.io/jp-chamber/',
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

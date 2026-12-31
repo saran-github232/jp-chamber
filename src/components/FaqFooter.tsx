@@ -235,13 +235,24 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="text-xs text-parchment-warm">
-              © 2026 JP Law Chamber. General information only — not legal advice and does not
-              establish an advocate-client relationship.
+        <div className="pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2.5 max-w-3xl">
+            <div className="text-xs text-parchment-warm leading-relaxed">
+              <a
+                href={CHAMBER.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-parchment hover:text-brass-pale underline underline-offset-4 transition-colors"
+              >
+                © 2026 JP Law Chamber
+              </a>
+              <span className="mx-2 text-brass/50" aria-hidden="true">·</span>
+              <span>
+                General information only — not legal advice and does not establish an
+                advocate-client relationship.
+              </span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-mint-dim">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mint-dim">
               <button
                 ref={triggerRef}
                 type="button"
@@ -250,18 +261,15 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
               >
                 Bar Council Rule 36 Notice &amp; Legal Disclaimer
               </button>
-              <span aria-hidden="true">·</span>
-              <span>
-                Website credit:{' '}
-                <a
-                  href={CHAMBER.credit.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:text-brass-pale transition-colors"
-                >
-                  {CHAMBER.credit.name}
-                </a>
-              </span>
+              <span className="text-brass/40" aria-hidden="true">·</span>
+              <a
+                href={CHAMBER.licenseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-brass-pale transition-colors min-h-[44px] inline-flex items-center"
+              >
+                MIT License
+              </a>
             </div>
           </div>
 

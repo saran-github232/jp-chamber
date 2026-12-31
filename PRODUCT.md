@@ -38,7 +38,7 @@ Provide clear, approachable general legal information for JP Law Chamber (Pendur
   - Bar Council of India **Rule 36** enrolment details (enrolment number, enrolment date, State Bar Council, Bar Association memberships — not provided; must NOT be fabricated).
   - Formal advocate approval on keeping or removing on-page Google review excerpts/superlative quotes under BCI Rule 36.
   - Confirmation of Instagram handle (`@_johnprasad_`) as the official chamber social account (currently linked from public directory results).
-  - Confirmation of retaining `MA Innovex Technology` footer attribution (currently plain-text credit; original logo PNG preserved untouched in `public/images/`).
+  - Third-party website credit removed from the public footer; repository licensed under MIT (`LICENSE`). Original `public/images/ma-innovex-logo.png` remains untouched on disk for archival safety.
   - Final publication permissions and captions for gallery photographs featuring other individuals.
   - Official chamber email address and final custom production domain (none currently confirmed; canonical/OG/sitemap temporarily reference `https://jp-law-chambars.vercel.app/`).
 
