@@ -14,10 +14,10 @@ import { ChamberCrest } from './ChamberBrand';
 
 const FOOTER_NAV = [
   { label: 'About', id: 'about' },
-  { label: 'Practice Areas', id: 'services' },
-  { label: 'Our Approach', id: 'approach' },
+  { label: 'Practice Docket', id: 'services' },
+  { label: 'Consultation Path', id: 'approach' },
   { label: 'Gallery', id: 'gallery' },
-  { label: 'Google Listing', id: 'reviews' },
+  { label: 'Location & Listing', id: 'reviews' },
   { label: 'Contact', id: 'contact' },
 ];
 
@@ -40,9 +40,6 @@ export function FaqSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-3">
-            <div className="inline-flex items-center rounded-full bg-surface border border-parchment-border px-3.5 py-1 text-[11px] uppercase tracking-[0.16em] text-brass-deep font-medium">
-              Need to know
-            </div>
             <h2 className="font-serif text-[clamp(2.1rem,3.6vw,2.85rem)] leading-[1.08] text-emerald-deep text-balance">
               Questions before{' '}
               <em className="italic text-brass-deep font-normal">you reach out?</em>
@@ -282,6 +279,45 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
             Back to top
             <ArrowUp size={13} weight="bold" aria-hidden="true" />
           </button>
+        </div>
+
+        {/* Seal-like Maker Signature */}
+        <div className="mt-8 pt-6 border-t border-brass/15 flex justify-center">
+          <div className="inline-flex items-center gap-3 rounded-full border border-brass/35 bg-emerald-abyss/75 px-4 py-2 shadow-[inset_0_1px_0_rgba(234,208,160,0.12)]">
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <circle cx="20" cy="20" r="18" stroke="#C99E5C" strokeWidth="1" strokeDasharray="2.5 2.5" />
+              <circle cx="20" cy="20" r="14.5" stroke="#EAD0A0" strokeWidth="1.1" fill="#241A12" />
+              <circle cx="20" cy="20" r="11.5" stroke="#C99E5C" strokeWidth="0.6" strokeOpacity="0.65" />
+              <text
+                x="20"
+                y="23.5"
+                textAnchor="middle"
+                fill="#EAD0A0"
+                fontFamily="Georgia, serif"
+                fontSize="10"
+                fontWeight="600"
+                letterSpacing="0.5"
+              >
+                GZ
+              </text>
+            </svg>
+            <div className="text-left leading-tight pr-1">
+              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-mint-dim">
+                Designed and developed by
+              </div>
+              <div className="font-serif text-[15px] tracking-[0.04em] text-brass-pale font-medium mt-0.5">
+                GenZLabs
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

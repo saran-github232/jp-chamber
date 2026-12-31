@@ -49,8 +49,8 @@
 | --- | --- | --- |
 | **Mandatory BCI Rule 36 Notice** | Accessible non-blocking dialog linked in footer (`Bar Council Rule 36 Notice & Legal Disclaimer`) | Confirm exact wording and decide whether a voluntary click-to-enter acknowledgment gate is desired. |
 | **Enrolment Particulars** | **Missing (not fabricated)** — no enrolment number, enrolment date, State Bar Council, or Bar Association memberships were supplied in the source site | Supply verified Bar Council enrolment details if publishing under the Rule 36 website schedule. |
-| **Client Testimonials / Google Review Excerpts** | Preserved from the original live site with honest **Google Review Excerpt** labels (no hardcoded stars) and explicit note | **BCI Rule 36 restricts client testimonials/reviews.** Approve removal if strict Rule 36 compliance is required. |
-| **Review Quotes Containing Superlatives** | Preserved verbatim quotes (e.g., *"critical litigator"*, *"magical"*, *"like no other"*) | Approve removal or keep strictly via an external link to Google Reviews instead of on-page quotes. |
+| **Client Testimonials / Google Review Excerpts** | **Removed from on-page display** *(clean Rule-36-safe Official Google Listing link card directs visitors to Google directly)* | Confirm whether to keep off-page or restore approved excerpts later. |
+| **Review Quotes Containing Superlatives** | **Resolved** — no superlative testimonials reproduced on the page | Re-verify only if reintroducing quotes in the future. |
 | **Gallery Photographs of Other People** | 28 client-supplied photographs displayed (`gallery-05.jpg` already removed) | Confirm consent/permissions for all identifiable third parties and minors visible in group/inauguration photos. |
 | **WhatsApp Enquiry / CTA Wording** | Framed neutrally as *"general enquiry"* / *"Contact chamber"* with manual Send disclaimer and zero fee promotions | Approve final wording to ensure non-solicitation compliance. |
 | **Instagram Handle (`@_johnprasad_`)** | Linked in Contact/Footer/Mobile drawer (sourced from public search listings) | Confirm ownership and whether it should remain linked as an official chamber account. |

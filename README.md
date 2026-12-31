@@ -30,14 +30,14 @@ john jp chamber/
         ├── ChamberBackdrop.tsx # Lightweight SVG/CSS classical arch & Scales crest backdrop
         ├── ScrollProgress.tsx  # 2px GPU-composited reading progress indicator
         ├── Navbar.tsx          # Utility ribbon, ScrollSpy header, accessible mobile drawer
-        ├── HeroSection.tsx     # Editorial hero split, portrait carousel, trust strip
-        ├── AboutSection.tsx    # Portrait parallax, bio, PhD card, 3 pillars
-        ├── PracticeAreasSection.tsx # Category filter (6 core default / 22 all) & live search
-        ├── ApproachSection.tsx # Marquee ribbon + scroll-scrubbed 3-step process
-        ├── GallerySection.tsx  # Curated 9→28 bento grid + swipeable accessible lightbox
-        ├── ListingReviewsSection.tsx # Official listing, gated map embed, reviews, Direct Channels
+        ├── HeroSection.tsx     # Original editorial hero, 3-tab portrait folio (Portrait/Courthouse/Chamber)
+        ├── AboutSection.tsx    # Monograph advocate bio, pull-quote, PhD highlight, 3 pillars
+        ├── PracticeAreasSection.tsx # Hairline-ruled expandable legal docket (22 areas) & live search
+        ├── ApproachSection.tsx # Calm 3-stage consultation timeline with scroll-scrubbed rule
+        ├── GallerySection.tsx  # Curated 6→28 grid + swipeable accessible lightbox
+        ├── ListingReviewsSection.tsx # Rule-36-safe official Google listing, gated map embed & Direct Channels
         ├── ContactSection.tsx  # Onboarding strip, copy cards, validated WhatsApp draft form
-        ├── FaqFooter.tsx       # Accessible FAQ accordion, footer & BCI Rule 36 notice dialog
+        ├── FaqFooter.tsx       # Accessible FAQ accordion, footer, Rule 36 dialog & GenZLabs seal signature
         └── QuickActions.tsx    # Desktop post-hero dock & mobile safe-area sticky bar
 ```
 
@@ -93,11 +93,11 @@ The site uses a cohesive **Warm Espresso Bronze (`#241A12`), Burnished Gold (`#C
 The repository includes an automated GitHub Actions workflow at `.github/workflows/deploy.yml` and uses `base: './'` in `vite.config.ts` so all built assets, fonts, images, and lazy chunks resolve correctly under the `/jp-chamber/` subpath (avoiding the white screen caused by serving unbuilt `/src/main.tsx` or root-absolute paths).
 
 1. Open **GitHub → Repository Settings → Pages** (`https://github.com/saran-github232/jp-chamber/settings/pages`).
-2. Under **Build and deployment → Source**, choose **GitHub Actions** (do *not* deploy from the raw `main` branch).
+2. Under **Build and deployment → Source**, choose **GitHub Actions** (**critical:** if left on *Deploy from a branch → `main`*, GitHub's branch deploy serves raw `src="/src/main.tsx"` and causes a blank page with `404` images).
 3. Push to `main` (or trigger **Actions → Deploy to GitHub Pages → Run workflow**).
 4. Once green, the site is live at:
    `https://saran-github232.github.io/jp-chamber/`
-5. Hard-refresh (`Ctrl + Shift + R`) if your browser cached an earlier blank response.
+5. On mobile, make sure **"Desktop site"** is unchecked in Chrome and hard-refresh (or open in Incognito) if your browser cached an earlier blank build.
 
 ## 9. How to Upload to Hostinger (`public_html`)
 
@@ -140,8 +140,10 @@ The repository includes an automated GitHub Actions workflow at `.github/workflo
 - Periodically run `npm audit` and `npm run build` before publishing updates.
 - Do not add fabricated ratings, win rates, or legal advice statements.
 
-## 12. License
+## 12. License & Signature
 
 This project is licensed under the [MIT License](./LICENSE) — Copyright (c) 2026 `saran-github232` — JP Law Chamber (Advocate G. John Prasad), `https://saran-github232.github.io/jp-chamber/`.
+
+Designed and developed by **GenZLabs** (seal signature displayed in the footer; replace the inline SVG emblem in `src/components/FaqFooter.tsx` whenever you supply a custom seal graphic).
 
 > **Note:** Website content, photographs, and legal particulars remain subject to the chamber's permissions and **Bar Council of India Rule 36** notice.

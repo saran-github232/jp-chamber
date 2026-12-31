@@ -1,15 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import {
   ArrowDown,
-  ArrowLeft,
-  ArrowRight,
   BookOpen,
   MapPin,
-  Pause,
   Phone,
-  Play,
   WhatsappLogo,
 } from '@phosphor-icons/react';
 import { CHAMBER, HERO_SLIDES } from '../data/chamberData';
@@ -20,37 +16,24 @@ gsap.registerPlugin(useGSAP);
 
 export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [slideIdx, setSlideIdx] = useState(0);
-  const [manualPaused, setManualPaused] = useState(false);
-  const [interactionPaused, setInteractionPaused] = useState(false);
-  const [prefersReduced, setPrefersReduced] = useState(false);
-  const [announcement, setAnnouncement] = useState('');
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => {
-      setPrefersReduced(e.matches);
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+  const [viewIdx, setViewIdx] = useState(0);
+  const currentView = HERO_SLIDES[viewIdx];
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Keep opacity visible from frame 0 so mobile devices never show a blank/stalled hero
+        // Keep opacity visible from frame 0 so mobile devices never show a blank hero
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
         tl.from('.hero-anim', {
-          y: 14,
+          y: 12,
           duration: 0.45,
           stagger: 0.04,
           clearProps: 'transform',
         }).from(
           '.hero-frame-anim',
           {
-            scale: 0.98,
+            scale: 0.985,
             duration: 0.5,
             clearProps: 'transform',
           },
@@ -60,26 +43,6 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
     },
     { scope: sectionRef }
   );
-
-  const isPaused = manualPaused || interactionPaused || prefersReduced;
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6200);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
-
-  const goToSlide = (nextIdx: number) => {
-    setSlideIdx(nextIdx);
-    const s = HERO_SLIDES[nextIdx];
-    setAnnouncement(`Slide ${nextIdx + 1} of ${HERO_SLIDES.length}: ${s.caption}`);
-  };
-
-  const currentSlide = HERO_SLIDES[slideIdx];
-  const prevSlide = () => goToSlide((slideIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  const nextSlide = () => goToSlide((slideIdx + 1) % HERO_SLIDES.length);
 
   return (
     <section
@@ -98,59 +61,51 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
 
       <ChamberBackdrop />
 
-      <div className="relative z-10 max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-3.5 sm:pt-9 lg:pt-16 pb-6 sm:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-8 lg:gap-10 items-center my-auto">
-        {/* Left: Copy & CTAs */}
-        <div className="lg:col-span-7 space-y-3 sm:space-y-5 order-2 lg:order-1 min-w-0">
-          <div className="hero-anim inline-flex items-center gap-2 rounded-full border border-brass/40 bg-emerald-rich/80 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.13em] sm:tracking-[0.15em] text-brass-pale max-w-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-brass shrink-0" aria-hidden="true" />
-            <span className="sm:hidden truncate">Family Law · Legal Guidance</span>
-            <span className="hidden sm:inline">Family &amp; Matrimonial Matters · Legal Information</span>
+      <div className="relative z-10 max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-10 lg:pt-16 pb-6 sm:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center my-auto">
+        {/* Left: Original editorial identity & primary actions */}
+        <div className="lg:col-span-7 space-y-3.5 sm:space-y-6 order-2 lg:order-1 min-w-0">
+          <div className="hero-anim flex items-center gap-3 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] text-brass-pale">
+            <span className="w-8 h-px bg-brass/70 shrink-0" aria-hidden="true" />
+            <span className="sm:hidden">Pendurthi, Visakhapatnam</span>
+            <span className="hidden sm:inline">Pendurthi, Visakhapatnam · Andhra Pradesh</span>
           </div>
 
-          <h1 className="hero-anim font-serif text-[clamp(1.85rem,5vw,4.25rem)] leading-[1.08] sm:leading-[1.04] tracking-[-0.02em] text-parchment text-balance">
-            Family matters.{' '}
-            <em className="italic text-brass-pale font-normal">Clear legal guidance.</em>{' '}
-            A considered next step.
+          <h1 className="hero-anim font-serif text-[clamp(1.95rem,5vw,4.3rem)] leading-[1.07] sm:leading-[1.03] tracking-[-0.022em] text-parchment text-balance">
+            Counsel grounded in law,{' '}
+            <em className="italic text-brass-pale font-normal">calm in perspective.</em>
           </h1>
 
-          <p className="hero-anim text-mint-pale text-[15px] sm:text-[17.5px] leading-[1.52] sm:leading-relaxed max-w-xl">
-            JP Law Chamber in Pendurthi, Visakhapatnam. Find clear general information about
-            family and matrimonial matters, civil disputes, property concerns, and phone or
-            in-person consultations.
+          <p className="hero-anim text-mint-pale text-[15px] sm:text-[17.5px] leading-[1.58] sm:leading-[1.68] max-w-xl">
+            The practice of <strong className="font-semibold text-parchment">Advocate G. John Prasad</strong>,{' '}
+            combining legal counsel with a <strong className="font-medium text-brass-pale">PhD in Psychology</strong>{' '}
+            for family, matrimonial, civil, and property enquiries.
           </p>
 
-          <div className="hero-anim flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-0.5">
-            <PillButton variant="gold" onClick={() => onNavigate('services')}>
-              Explore practice areas
+          <div className="hero-anim flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-0.5">
+            <PillButton variant="gold" onClick={() => onNavigate('contact')}>
+              Request a consultation
             </PillButton>
-            <PillButton variant="outline-light" onClick={() => onNavigate('contact')}>
-              Contact the chamber
+            <PillButton variant="outline-light" onClick={() => onNavigate('services')}>
+              Browse practice docket
             </PillButton>
           </div>
 
-          <div className="hero-anim bezel-dark max-w-lg">
-            <div className="bezel-dark-core px-4 sm:px-5 py-4 flex items-center gap-4">
-              <div className="w-11 h-11 rounded-full bg-brass/18 border border-brass/50 flex items-center justify-center text-brass-pale shrink-0">
-                <BookOpen size={20} weight="light" aria-hidden="true" />
+          {/* Academic distinction strip — understated hairline folio (no nested clutter) */}
+          <div className="hero-anim pt-3 border-t border-brass/22 max-w-lg flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full border border-brass/45 bg-emerald-rich/75 flex items-center justify-center text-brass-pale shrink-0">
+              <BookOpen size={18} weight="light" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-medium text-parchment leading-snug">
+                {CHAMBER.credential} · Informed Perspective
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brass-pale">
-                  Academic Qualification
-                </div>
-                <div className="font-serif text-lg sm:text-xl text-parchment leading-tight mt-0.5">
-                  {CHAMBER.credential}
-                </div>
-                <p className="text-[13px] sm:text-xs text-mint-soft mt-0.5 leading-snug">
-                  {CHAMBER.credentialSub}
-                </p>
-              </div>
-              <span className="hidden sm:flex w-11 h-11 rounded-full border border-brass/45 items-center justify-center font-serif text-xs font-semibold text-brass-pale shrink-0">
-                PhD
-              </span>
+              <p className="text-[13px] text-mint-soft leading-snug mt-0.5">
+                {CHAMBER.credentialSub}
+              </p>
             </div>
           </div>
 
-          <div className="hero-anim hidden md:flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-mint-soft">
+          <div className="hero-anim hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-mint-soft">
             <a
               href={CHAMBER.whatsappDefaultUrl}
               target="_blank"
@@ -179,45 +134,24 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
           </div>
         </div>
 
-        {/* Right: Double-Bezel Portrait Showcase Frame */}
-        <div
-          className="lg:col-span-5 hero-frame-anim order-1 lg:order-2"
-          onMouseEnter={() => setInteractionPaused(true)}
-          onMouseLeave={() => setInteractionPaused(false)}
-          onFocusCapture={() => setInteractionPaused(true)}
-          onBlurCapture={() => setInteractionPaused(false)}
-        >
-          <div className="sr-only" aria-live="polite">
-            {announcement}
-          </div>
-          <div className="bezel-dark max-w-[380px] sm:max-w-[400px] lg:max-w-[410px] w-full mx-auto lg:ml-auto lg:mr-0">
+        {/* Right: Single iconic, unobstructed portrait folio with quiet view selector */}
+        <div className="lg:col-span-5 hero-frame-anim order-1 lg:order-2">
+          <figure className="bezel-dark max-w-[380px] sm:max-w-[400px] lg:max-w-[410px] w-full mx-auto lg:ml-auto lg:mr-0">
             <div className="bezel-dark-core overflow-hidden bg-emerald-well">
-              {/* Clean metadata strip above the photo so the portrait is 100% unobstructed */}
-              <div className="px-3.5 py-1.5 sm:py-2.5 flex items-center justify-between gap-2 border-b border-brass/20 bg-emerald-abyss/80">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-brass-pale truncate">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brass shrink-0" aria-hidden="true" />
-                  {currentSlide.eyebrow}
-                </span>
-                <span className="font-mono text-[11px] text-brass-pale shrink-0">
-                  0{slideIdx + 1} / 0{HERO_SLIDES.length}
-                </span>
-              </div>
-
-              {/* Crisp, completely unobstructed portrait frame (no dark scrim or overlaid buttons) */}
               <div className="relative aspect-[16/10] sm:aspect-[4/3.6] lg:aspect-[4/3.8] w-full overflow-hidden bg-emerald-abyss">
-                {HERO_SLIDES.map((slide, i) => (
+                {HERO_SLIDES.map((view, i) => (
                   <img
-                    key={slide.src}
-                    src={slide.src}
-                    alt={i === slideIdx ? slide.alt : ''}
-                    aria-hidden={i !== slideIdx}
+                    key={view.src}
+                    src={view.src}
+                    alt={i === viewIdx ? view.alt : ''}
+                    aria-hidden={i !== viewIdx}
                     loading={i === 0 ? 'eager' : 'lazy'}
                     decoding={i === 0 ? 'sync' : 'async'}
                     fetchPriority={i === 0 ? 'high' : 'low'}
                     className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-700 ease-chamber ${
-                      slide.objectPosition === 'center' ? 'object-center' : 'object-top'
+                      view.objectPosition === 'center' ? 'object-center' : 'object-top'
                     } ${
-                      i === slideIdx
+                      i === viewIdx
                         ? 'opacity-100 scale-100'
                         : 'opacity-0 scale-[1.03] pointer-events-none'
                     }`}
@@ -225,119 +159,68 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                 ))}
               </div>
 
-              {/* Clean caption & controls neatly below the photo */}
-              <div className="px-3.5 pt-2 sm:pt-3 pb-0 sm:pb-1 border-t border-brass/20 bg-emerald-well flex items-center justify-between gap-2">
+              <figcaption className="px-4 py-3 border-t border-brass/20 bg-emerald-well space-y-2.5">
                 <div className="min-w-0">
-                  <div className="font-serif text-[1.15rem] sm:text-xl text-parchment leading-snug truncate">
-                    {currentSlide.caption}
+                  <div className="font-serif text-[1.15rem] sm:text-xl text-parchment leading-snug">
+                    {currentView.caption}
                   </div>
-                  {currentSlide.captionLine2 && (
-                    <div className="text-[13px] text-mint-soft leading-snug truncate">
-                      {currentSlide.captionLine2}
-                    </div>
-                  )}
+                  <div className="text-[13px] text-mint-soft leading-snug mt-0.5">
+                    {currentView.captionLine2}
+                  </div>
                 </div>
-                <div className="flex items-center gap-0.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={prevSlide}
-                    aria-label="Previous slide"
-                    className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer group"
-                  >
-                    <span className="w-9 h-9 rounded-full border border-brass/55 bg-emerald-rich text-brass-pale flex items-center justify-center group-hover:bg-brass group-hover:text-emerald-deep transition-colors">
-                      <ArrowLeft size={15} weight="bold" aria-hidden="true" />
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextSlide}
-                    aria-label="Next slide"
-                    className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer group"
-                  >
-                    <span className="w-9 h-9 rounded-full border border-brass/55 bg-emerald-rich text-brass-pale flex items-center justify-center group-hover:bg-brass group-hover:text-emerald-deep transition-colors">
-                      <ArrowRight size={15} weight="bold" aria-hidden="true" />
-                    </span>
-                  </button>
-                </div>
-              </div>
 
-              <div className="px-2.5 sm:px-3.5 py-0.5 flex items-center justify-between gap-2 bg-emerald-well">
-                <button
-                  type="button"
-                  onClick={() => setManualPaused((p) => !p)}
-                  aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                  aria-pressed={manualPaused}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-brass-pale hover:text-white min-h-[44px] px-1.5 cursor-pointer"
+                {/* Quiet 3-tab folio selector (Portrait · Courthouse · Chamber) */}
+                <div
+                  role="tablist"
+                  aria-label="Featured chamber views"
+                  className="flex items-center gap-1.5 border-t border-brass/15 pt-2.5"
                 >
-                  {manualPaused || prefersReduced ? (
-                    <Play size={13} weight="fill" aria-hidden="true" />
-                  ) : (
-                    <Pause size={13} weight="fill" aria-hidden="true" />
-                  )}
-                  {manualPaused || prefersReduced ? 'Play' : 'Pause'}
-                </button>
-                <div className="flex items-center">
-                  {HERO_SLIDES.map((s, i) => (
-                    <button
-                      key={s.src}
-                      type="button"
-                      onClick={() => goToSlide(i)}
-                      aria-label={`Show slide ${i + 1}: ${s.caption}`}
-                      aria-current={i === slideIdx ? 'true' : undefined}
-                      className="w-10 h-11 flex items-center justify-center cursor-pointer"
-                    >
-                      <span
-                        className={`h-1.5 rounded-full transition-[width,background-color] duration-500 ease-chamber ${
-                          i === slideIdx
-                            ? 'w-6 bg-brass'
-                            : 'w-2 bg-brass/35 hover:bg-brass/70'
+                  {HERO_SLIDES.map((view, i) => {
+                    const active = i === viewIdx;
+                    return (
+                      <button
+                        key={view.tab}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setViewIdx(i)}
+                        className={`flex-1 rounded-full px-2.5 py-2 text-[11px] font-mono uppercase tracking-[0.12em] transition-colors cursor-pointer min-h-[38px] ${
+                          active
+                            ? 'bg-brass text-emerald-deep font-semibold'
+                            : 'bg-emerald-rich/55 text-mint-soft hover:text-brass-pale hover:bg-emerald-rich'
                         }`}
-                      />
-                    </button>
-                  ))}
+                      >
+                        {view.tab}
+                      </button>
+                    );
+                  })}
                 </div>
-              </div>
+              </figcaption>
             </div>
-          </div>
+          </figure>
         </div>
       </div>
 
+      {/* Minimal editorial footer hairline rule */}
       <div className="relative z-10 border-t border-brass/20 bg-emerald-abyss/80">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-6 items-center">
-          <div>
-            <div className="text-[11px] font-mono uppercase tracking-[0.15em] text-brass-pale">
-              Local presence
-            </div>
-            <div className="text-sm text-parchment mt-0.5">Pendurthi, Visakhapatnam</div>
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-mint-soft">
+            <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-brass-pale">
+              JP Law Chamber
+            </span>
+            <span className="text-brass/40" aria-hidden="true">·</span>
+            <span>Family, Civil &amp; Property Enquiries</span>
+            <span className="hidden sm:inline text-brass/40" aria-hidden="true">·</span>
+            <span className="hidden sm:inline">In-Person, Phone &amp; Online</span>
           </div>
-          <div>
-            <div className="text-[11px] font-mono uppercase tracking-[0.15em] text-brass-pale">
-              Out-of-station
-            </div>
-            <div className="text-sm text-parchment mt-0.5">Phone &amp; online enquiries</div>
-          </div>
-          <div>
-            <div className="text-[11px] font-mono uppercase tracking-[0.15em] text-brass-pale">
-              Client-focused
-            </div>
-            <div className="text-sm text-parchment mt-0.5">Understand. Assess. Guide.</div>
-          </div>
-          <div>
-            <div className="text-[11px] font-mono uppercase tracking-[0.15em] text-brass-pale">
-              Privacy first
-            </div>
-            <div className="text-sm text-parchment mt-0.5">Direct WhatsApp draft</div>
-          </div>
-          <div className="hidden lg:flex justify-end">
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
-              className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-brass-pale hover:text-white transition-colors cursor-pointer min-h-[44px]"
-            >
-              Scroll to explore
-              <ArrowDown size={14} weight="bold" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('about')}
+            className="hidden lg:inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-brass-pale hover:text-white transition-colors cursor-pointer min-h-[40px]"
+          >
+            Continue reading
+            <ArrowDown size={14} weight="bold" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

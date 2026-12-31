@@ -5,6 +5,8 @@ import { useGSAP } from '@gsap/react';
 import {
   ArrowRight,
   MagnifyingGlass,
+  Minus,
+  Plus,
   WhatsappLogo,
   X,
 } from '@phosphor-icons/react';
@@ -27,6 +29,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
     'Family & matrimonial matters'
   );
   const [searchQuery, setSearchQuery] = useState('');
+  const [expandedId, setExpandedId] = useState<string | null>('divorce-separation');
 
   const categoryCounts = useMemo(() => {
     const counts: Record<PracticeCategory, number> = {
@@ -64,15 +67,15 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from('.practice-header', {
-          y: 24,
+          y: 18,
           opacity: 0,
-          duration: 0.7,
-          stagger: 0.08,
+          duration: 0.65,
+          stagger: 0.06,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
+            start: 'top 90%',
             once: true,
           },
         });
@@ -85,33 +88,30 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
     <section
       ref={sectionRef}
       id="services"
-      className="scroll-mt-24 py-20 sm:py-28 bg-parchment-warm/60 border-y border-parchment-border"
+      className="scroll-mt-24 py-20 sm:py-28 bg-parchment-warm/65 border-y border-parchment-border"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="practice-header flex items-center gap-3 mb-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="practice-header flex items-center gap-3 mb-7">
           <span className="font-mono text-xs font-medium text-brass-deep">02</span>
           <span className="w-10 h-px bg-brass-border" aria-hidden="true" />
           <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
-            Practice Areas
+            Practice Docket
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-end mb-10">
           <div className="lg:col-span-7 space-y-3 practice-header">
-            <div className="inline-flex items-center rounded-full bg-surface border border-parchment-border px-3.5 py-1 text-[11px] uppercase tracking-[0.16em] text-brass-deep font-medium">
-              Family, Matrimonial &amp; Other Matters
-            </div>
-            <h2 className="font-serif text-[clamp(2.2rem,3.8vw,3.3rem)] leading-[1.08] tracking-[-0.02em] text-emerald-deep text-balance">
-              Explore legal matter{' '}
-              <em className="italic text-brass-deep font-normal">information.</em>
+            <h2 className="font-serif text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] tracking-[-0.02em] text-emerald-deep text-balance">
+              Matters handled across{' '}
+              <em className="italic text-brass-deep font-normal">family, civil &amp; property law.</em>
             </h2>
-            <p className="text-ink-secondary text-base max-w-2xl leading-relaxed">
-              Showing family and matrimonial matters first. Browse other categories or search all
-              22 listed areas to check scope before reaching out.
+            <p className="text-ink-secondary text-[15.5px] sm:text-base max-w-2xl leading-relaxed">
+              Select any heading in the docket below to read a brief scope note, prepare a
+              general enquiry, or ask directly on WhatsApp.
             </p>
           </div>
 
-          <div className="lg:col-span-5 practice-header flex flex-col items-stretch lg:items-end gap-3">
+          <div className="lg:col-span-5 practice-header flex flex-col items-stretch lg:items-end gap-2.5">
             <div className="relative w-full max-w-sm">
               <MagnifyingGlass
                 size={18}
@@ -143,7 +143,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                 aria-live="polite"
                 className="font-mono tracking-[0.14em] uppercase text-emerald-deep"
               >
-                {filteredAreas.length} of {PRACTICE_AREAS.length} areas shown
+                {filteredAreas.length} of {PRACTICE_AREAS.length} matters listed
               </span>
               {hasFilter && (
                 <button
@@ -152,7 +152,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                     setActiveCategory('Family & matrimonial matters');
                     setSearchQuery('');
                   }}
-                  className="text-xs font-semibold text-brass-deep underline underline-offset-4 hover:text-emerald-deep cursor-pointer min-h-[44px]"
+                  className="text-xs font-semibold text-brass-deep underline underline-offset-4 hover:text-emerald-deep cursor-pointer min-h-[40px]"
                 >
                   Reset
                 </button>
@@ -161,8 +161,9 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
           </div>
         </div>
 
+        {/* Underline editorial category tabs */}
         <div
-          className="practice-header flex flex-wrap gap-2 mb-9"
+          className="practice-header flex flex-wrap gap-x-2 gap-y-2 pb-6 mb-2 border-b border-parchment-border"
           role="group"
           aria-label="Filter practice areas by category"
         >
@@ -176,11 +177,12 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                 onClick={() => {
                   setSearchQuery('');
                   setActiveCategory(category);
+                  setExpandedId(null);
                 }}
-                className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-[background-color,color,border-color] duration-300 ease-chamber cursor-pointer border min-h-[44px] ${
+                className={`px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-[background-color,color,border-color] duration-300 ease-chamber cursor-pointer border min-h-[42px] ${
                   active
                     ? 'bg-emerald-deep text-parchment border-emerald-deep'
-                    : 'bg-surface text-ink-secondary border-parchment-border hover:border-brass-border hover:text-emerald-deep'
+                    : 'bg-surface/80 text-ink-secondary border-parchment-border hover:border-brass-border hover:text-emerald-deep'
                 }`}
               >
                 {category}{' '}
@@ -192,86 +194,117 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
           })}
         </div>
 
+        {/* Distinguished Hairline-Ruled Legal Docket Ledger */}
         {filteredAreas.length === 0 ? (
-          <div className="bezel-light">
-            <div className="bezel-light-core p-10 text-center space-y-3">
-              <p className="font-serif text-2xl text-emerald-deep">No matching practice areas</p>
-              <p className="text-sm text-ink-muted">
-                Try a different keyword or view all 22 listed areas to check scope directly.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveCategory('All areas');
-                  setSearchQuery('');
-                }}
-                className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-deep text-parchment px-5 py-2.5 text-xs font-medium cursor-pointer min-h-[44px]"
-              >
-                View all 22 areas
-              </button>
-            </div>
+          <div className="py-16 text-center space-y-3 border-b border-parchment-border">
+            <p className="font-serif text-2xl text-emerald-deep">No matching practice areas</p>
+            <p className="text-sm text-ink-muted">
+              Try a different keyword or browse all 22 listed matters to check scope directly.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory('All areas');
+                setSearchQuery('');
+              }}
+              className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-deep text-parchment px-5 py-2.5 text-xs font-medium cursor-pointer min-h-[44px]"
+            >
+              View all 22 areas
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="divide-y divide-parchment-border border-b border-parchment-border">
             {filteredAreas.map((area) => {
+              const isOpen = expandedId === area.id;
+              const panelId = `docket-panel-${area.id}`;
+              const triggerId = `docket-trigger-${area.id}`;
               const waUrl = buildWhatsAppUrl(
                 `Hello JP Law Chamber, I would like to make a general enquiry about: ${area.title}.`
               );
+
               return (
                 <article
                   key={area.id}
-                  className="group bezel-light transition-transform duration-500 ease-chamber hover:-translate-y-1 flex"
+                  className={`transition-colors duration-300 ${
+                    isOpen ? 'bg-surface/75' : 'hover:bg-surface/40'
+                  }`}
                 >
-                  <div className="bezel-light-core p-6 flex flex-col justify-between w-full">
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-4">
-                        <span className="font-mono text-xs font-medium text-brass-deep bg-parchment-warm border border-parchment-border px-2.5 py-0.5 rounded-full">
-                          {area.index}
-                        </span>
-                        <span
-                          className={`text-[11px] uppercase tracking-[0.08em] font-medium px-2.5 py-1 rounded-full text-right ${
-                            area.featured
-                              ? 'bg-emerald-deep/8 text-emerald-deep'
-                              : 'bg-parchment text-ink-muted'
-                          }`}
-                        >
-                          {area.category}
-                        </span>
-                      </div>
-
-                      <h3 className="font-serif text-[1.42rem] leading-snug text-emerald-deep group-hover:text-emerald-rich transition-colors">
+                  <button
+                    id={triggerId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setExpandedId(isOpen ? null : area.id)}
+                    className="w-full py-5 sm:py-6 px-2 sm:px-4 grid grid-cols-12 gap-3 sm:gap-5 items-center text-left cursor-pointer group"
+                  >
+                    <span className="col-span-2 sm:col-span-1 font-mono text-xs sm:text-[13px] font-medium text-brass-deep">
+                      {area.index}
+                    </span>
+                    <div className="col-span-8 sm:col-span-7 min-w-0">
+                      <h3 className="font-serif text-[1.28rem] sm:text-[1.58rem] leading-snug text-emerald-deep group-hover:text-brass-deep transition-colors">
                         {area.title}
                       </h3>
-                      <p className="text-sm text-ink-muted leading-relaxed mt-2.5">
-                        {area.description}
-                      </p>
+                      <span className="sm:hidden block text-xs text-ink-muted mt-0.5 truncate">
+                        {area.category}
+                      </span>
                     </div>
-
-                    <div className="mt-5 pt-3 border-t border-parchment-divider flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onSelectService(area.title)}
-                        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-emerald-deep hover:text-brass-deep transition-colors cursor-pointer min-h-[44px] pr-2"
+                    <span className="hidden sm:block sm:col-span-3 text-xs uppercase tracking-[0.09em] text-ink-muted text-right pr-2">
+                      {area.category}
+                    </span>
+                    <span className="col-span-2 sm:col-span-1 flex justify-end">
+                      <span
+                        className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
+                          isOpen
+                            ? 'bg-emerald-deep border-emerald-deep text-brass-pale'
+                            : 'border-parchment-border bg-surface text-emerald-deep group-hover:border-brass-border'
+                        }`}
                       >
-                        Enquire about this
-                        <ArrowRight
-                          size={14}
-                          weight="bold"
-                          aria-hidden="true"
-                          className="transition-transform duration-300 group-hover:translate-x-1"
-                        />
-                      </button>
+                        {isOpen ? (
+                          <Minus size={14} weight="bold" aria-hidden="true" />
+                        ) : (
+                          <Plus size={14} weight="bold" aria-hidden="true" />
+                        )}
+                      </span>
+                    </span>
+                  </button>
 
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Ask about ${area.title} on WhatsApp`}
-                        title={`WhatsApp enquiry: ${area.title}`}
-                        className="w-11 h-11 rounded-full border border-parchment-border flex items-center justify-center text-emerald-rich hover:bg-emerald-deep hover:text-brass-pale hover:border-emerald-deep transition-colors shrink-0"
-                      >
-                        <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
-                      </a>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-400 ease-chamber ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-2 sm:px-4 pb-6 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center">
+                        <div className="hidden sm:block sm:col-span-1" />
+                        <p className="sm:col-span-7 text-[15px] text-ink-secondary leading-relaxed max-w-2xl">
+                          {area.description}
+                        </p>
+                        <div className="sm:col-span-4 flex flex-wrap sm:justify-end items-center gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => onSelectService(area.title)}
+                            className="inline-flex items-center gap-2 rounded-full bg-emerald-deep text-parchment px-4 py-2.5 text-xs font-semibold tracking-[0.06em] hover:bg-emerald-rich transition-colors cursor-pointer min-h-[42px]"
+                          >
+                            Prepare enquiry
+                            <ArrowRight size={13} weight="bold" aria-hidden="true" />
+                          </button>
+                          <a
+                            href={waUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Ask about ${area.title} on WhatsApp`}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-brass-border/60 bg-surface px-4 py-2.5 text-xs font-semibold text-emerald-deep hover:bg-brass hover:border-brass transition-colors min-h-[42px]"
+                          >
+                            <WhatsappLogo size={15} weight="fill" aria-hidden="true" />
+                            WhatsApp
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -280,10 +313,10 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
           </div>
         )}
 
-        <div className="mt-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs text-ink-muted border-l-2 border-brass-border pl-4 max-w-2xl">
-            Practice-area descriptions are informational only. Specialized services and
-            availability must be confirmed directly with the chamber.
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs sm:text-[13px] text-ink-muted border-l-2 border-brass-border pl-4 max-w-2xl">
+            Docket entries provide general informational scope only. Specific representation and
+            court availability are confirmed directly with the chamber.
           </p>
           {activeCategory !== 'All areas' && !searchQuery.trim() && (
             <button
@@ -291,7 +324,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
               onClick={() => setActiveCategory('All areas')}
               className="inline-flex items-center gap-2 rounded-full border border-emerald-deep/25 bg-surface px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-deep hover:bg-emerald-deep hover:text-parchment transition-colors cursor-pointer min-h-[44px] w-fit"
             >
-              View all 22 areas
+              Show all 22 areas
             </button>
           )}
         </div>

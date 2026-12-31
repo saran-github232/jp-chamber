@@ -10,10 +10,10 @@ import { ChamberCrest, PillButton } from './ChamberBrand';
 
 const NAV_LINKS = [
   { label: 'About', id: 'about' },
-  { label: 'Practice Areas', id: 'services' },
-  { label: 'Our Approach', id: 'approach' },
+  { label: 'Docket', id: 'services' },
+  { label: 'Process', id: 'approach' },
   { label: 'Gallery', id: 'gallery' },
-  { label: 'Reviews', id: 'reviews' },
+  { label: 'Location', id: 'reviews' },
 ];
 
 export function Navbar({ onNavigate }: { onNavigate: (id: string) => void }) {

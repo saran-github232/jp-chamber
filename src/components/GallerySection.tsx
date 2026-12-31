@@ -25,7 +25,7 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const isLightboxOpen = lightboxIndex !== null;
 
-  const visibleItems = showAll ? GALLERY_ITEMS : GALLERY_ITEMS.slice(0, 9);
+  const visibleItems = showAll ? GALLERY_ITEMS : GALLERY_ITEMS.slice(0, 6);
 
   useGSAP(
     () => {
@@ -153,16 +153,13 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="gallery-head space-y-3 max-w-2xl">
-            <div className="inline-flex items-center rounded-full bg-parchment-warm border border-parchment-border px-3.5 py-1 text-[11px] uppercase tracking-[0.16em] text-brass-deep font-medium">
-              Inside JP Law Chamber
-            </div>
-            <h2 className="font-serif text-[clamp(2.2rem,3.8vw,3.3rem)] leading-[1.08] tracking-[-0.02em] text-emerald-deep text-balance">
-              People, practice{' '}
+            <h2 className="font-serif text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.08] tracking-[-0.02em] text-emerald-deep text-balance">
+              Courthouse, chamber{' '}
               <em className="italic text-brass-deep font-normal">and professional moments.</em>
             </h2>
-            <p className="text-sm text-ink-muted leading-relaxed">
-              Photographs from JP Law Chamber in Pendurthi and courtroom visits across Andhra
-              Pradesh. Select any photograph to view it larger.
+            <p className="text-[15px] text-ink-muted leading-relaxed">
+              Selected photographs from Pendurthi and court visits across Andhra Pradesh. Tap any
+              frame to view full size.
             </p>
           </div>
 
@@ -174,26 +171,21 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
               className="inline-flex items-center gap-2 rounded-full border border-emerald-deep/25 bg-surface px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-deep hover:bg-emerald-deep hover:text-parchment transition-colors cursor-pointer min-h-[44px]"
             >
               <Images size={16} weight="regular" aria-hidden="true" />
-              {showAll ? 'Show curated 9' : `View all ${GALLERY_ITEMS.length} photos`}
+              {showAll ? 'Show curated 6' : `Browse all ${GALLERY_ITEMS.length} photos`}
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5">
-          {visibleItems.map((item, idx) => {
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-5">
+          {visibleItems.map((item) => {
             const globalIndex = GALLERY_ITEMS.findIndex((g) => g.id === item.id);
-            const isHeroTile = !showAll && idx === 0;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={(e) => openLightbox(globalIndex, e.currentTarget)}
                 aria-label={`View photograph: ${item.label}`}
-                className={`group relative overflow-hidden rounded-2xl border border-parchment-border bg-parchment-warm cursor-pointer text-left transition-[border-color,box-shadow] duration-500 ease-chamber hover:border-brass-border hover:shadow-[0_14px_34px_-18px_rgba(36,26,18,0.35)] ${
-                  isHeroTile
-                    ? 'col-span-2 row-span-2 aspect-[4/3] md:aspect-auto'
-                    : 'aspect-[4/3]'
-                }`}
+                className="group relative overflow-hidden rounded-2xl border border-parchment-border bg-parchment-warm cursor-pointer text-left transition-[border-color,box-shadow] duration-500 ease-chamber hover:border-brass-border hover:shadow-[0_14px_34px_-18px_rgba(36,26,18,0.35)] aspect-[4/3]"
               >
                 <img
                   src={item.src}

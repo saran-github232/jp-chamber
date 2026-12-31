@@ -165,31 +165,6 @@
   background: var(--color-emerald-deep);
 }
 
-@keyframes chamber-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-chamber-marquee {
-  display: flex;
-  width: max-content;
-  animation: chamber-marquee 44s linear infinite;
-}
-
-.animate-chamber-marquee:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-chamber-marquee {
-    animation: none;
-  }
-}
-
 /* Dignified Hero Architectural Backdrop Animations (pure GPU-safe CSS) */
 @keyframes chamber-arch-draw {
   from {

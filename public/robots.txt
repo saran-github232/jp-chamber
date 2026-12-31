@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jp-law-chambars.vercel.app/sitemap.xml
+Sitemap: https://saran-github232.github.io/jp-chamber/sitemap.xml

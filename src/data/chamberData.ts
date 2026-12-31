@@ -250,6 +250,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
 ];
 
 export interface HeroSlide {
+  tab: string;
   src: string;
   alt: string;
   eyebrow: string;
@@ -260,35 +261,30 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    tab: 'Portrait',
     src: './images/advocate-john-prasad.jpg',
     alt: 'Advocate G. John Prasad smiling in advocate robes',
-    eyebrow: 'Pendurthi, Vizag',
+    eyebrow: 'Principal Advocate',
     caption: 'Advocate G. John Prasad',
-    captionLine2: 'JP Law Chamber',
+    captionLine2: 'PhD in Psychology · Pendurthi',
     objectPosition: 'top',
   },
   {
+    tab: 'Courthouse',
     src: './images/gallery-07.jpg',
     alt: 'Advocate G. John Prasad in robes outside the courthouse columns',
-    eyebrow: 'Litigation & counsel',
-    caption: 'Dedicated representation',
-    captionLine2: 'Across courts in Andhra Pradesh',
+    eyebrow: 'Court Practice',
+    caption: 'Litigation & Counsel',
+    captionLine2: 'Visakhapatnam & Andhra Pradesh',
     objectPosition: 'center',
   },
   {
-    src: './images/gallery-04.jpg',
-    alt: 'Advocate G. John Prasad seated in a sunlit consultation lounge',
-    eyebrow: 'Family & matrimonial',
-    caption: 'Divorce · custody · maintenance',
-    captionLine2: 'Calm, considered guidance',
-    objectPosition: 'center',
-  },
-  {
+    tab: 'Chamber',
     src: './images/1000019697.jpg',
     alt: 'JP Law Chamber exterior signboard in Pendurthi, Visakhapatnam',
-    eyebrow: 'Visit the chamber',
+    eyebrow: 'Office Location',
     caption: 'Opposite Rythu Bazaar',
-    captionLine2: 'Pendurthi, Visakhapatnam',
+    captionLine2: 'Pendurthi, Visakhapatnam 531173',
     objectPosition: 'center',
   },
 ];
@@ -375,21 +371,21 @@ export interface ApproachStep {
 export const APPROACH_STEPS: ApproachStep[] = [
   {
     number: '01',
-    title: 'Listen',
-    description: 'Understand the concern, background and objectives behind the enquiry.',
-    detail: 'Every enquiry begins with calm, respectful attention to the human story behind the facts.',
+    title: 'Initial Conversation',
+    description: 'Start with an unhurried overview of the background, dates, and questions on your mind.',
+    detail: 'Reach out by phone, WhatsApp, or in person at Pendurthi to confirm timing before discussing next steps.',
   },
   {
     number: '02',
-    title: 'Assess',
-    description: 'Review relevant information and explain possible legal options and considerations.',
-    detail: 'Clear, plain-language orientation on procedures, scope and practical legal realities.',
+    title: 'Legal Orientation',
+    description: 'Walk through the relevant procedures, documentation needs, and realistic pathways in plain English.',
+    detail: 'Grounded in applicable law and informed by academic training in human behaviour and communication.',
   },
   {
     number: '03',
-    title: 'Guide',
-    description: 'Discuss potential next steps, subject to the facts and applicable law.',
-    detail: 'Considered direction so you can make informed decisions with composure and clarity.',
+    title: 'Considered Next Steps',
+    description: 'Decide calmly how you wish to proceed, with clear visibility into scope and preparation.',
+    detail: 'No pressure or obligation upon enquiry — every engagement is confirmed directly with the chamber.',
   },
 ];
 

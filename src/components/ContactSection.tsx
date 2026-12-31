@@ -312,10 +312,7 @@ export function ContactSection({ selectedService, selectedNonce }: ContactSectio
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-5">
             <div className="contact-reveal space-y-3 mb-6">
-              <div className="inline-flex items-center rounded-full bg-parchment-warm border border-parchment-border px-3.5 py-1 text-[11px] uppercase tracking-[0.16em] text-brass-deep font-medium">
-                Start a conversation
-              </div>
-              <h2 className="font-serif text-[clamp(2.2rem,3.8vw,3.15rem)] leading-[1.08] tracking-[-0.02em] text-emerald-deep text-balance">
+              <h2 className="font-serif text-[clamp(2.1rem,3.8vw,3.15rem)] leading-[1.08] tracking-[-0.02em] text-emerald-deep text-balance">
                 Tell us what brings{' '}
                 <em className="italic text-brass-deep font-normal">you here.</em>
               </h2>
