@@ -185,13 +185,14 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
                 type="button"
                 onClick={(e) => openLightbox(globalIndex, e.currentTarget)}
                 aria-label={`View photograph: ${item.label}`}
-                className="group relative overflow-hidden rounded-2xl border border-parchment-border bg-parchment-warm cursor-pointer text-left transition-[border-color,box-shadow] duration-500 ease-chamber hover:border-brass-border hover:shadow-[0_14px_34px_-18px_rgba(36,26,18,0.35)] aspect-[4/3]"
+                className="group relative overflow-hidden rounded-2xl border border-parchment-border bg-parchment-warm cursor-pointer text-left transition-[border-color,box-shadow] duration-500 ease-chamber hover:border-brass-border hover:shadow-[0_14px_34px_-18px_rgba(36,26,18,0.35)] aspect-[3/2]"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-chamber group-hover:scale-105"
+                  style={{ objectPosition: item.objectPosition }}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-chamber group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-emerald-deep/82 via-transparent to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity duration-400" />
                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 sm:group-focus-visible:opacity-100 sm:group-focus-visible:translate-y-0 transition-[transform,opacity] duration-400 ease-chamber">
@@ -324,7 +325,8 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
                     src={thumb.thumbSrc}
                     alt=""
                     loading="lazy"
-                    className="w-full h-full object-cover object-top"
+                    style={{ objectPosition: thumb.objectPosition }}
+                    className="w-full h-full object-cover"
                   />
                 </button>
               );

@@ -148,9 +148,8 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                     loading={i === 0 ? 'eager' : 'lazy'}
                     decoding={i === 0 ? 'sync' : 'async'}
                     fetchPriority={i === 0 ? 'high' : 'low'}
+                    style={{ objectPosition: view.objectPosition ?? '50% 25%' }}
                     className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-700 ease-chamber ${
-                      view.objectPosition === 'center' ? 'object-center' : 'object-top'
-                    } ${
                       i === viewIdx
                         ? 'opacity-100 scale-100'
                         : 'opacity-0 scale-[1.03] pointer-events-none'

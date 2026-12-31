@@ -91,7 +91,8 @@ export function AboutSection({ onEnquire }: { onEnquire: () => void }) {
                     src={`${import.meta.env.BASE_URL}images/gallery-04.jpg`}
                     alt="Advocate G. John Prasad seated in a sunlit lounge"
                     loading="lazy"
-                    className="about-portrait w-full h-[106%] -mt-[3%] object-cover object-center"
+                    style={{ objectPosition: '50% 48%' }}
+                    className="about-portrait w-full h-[106%] -mt-[3%] object-cover"
                   />
                 </div>
               </div>

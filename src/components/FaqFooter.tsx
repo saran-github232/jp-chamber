@@ -235,14 +235,7 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
         <div className="pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2.5 max-w-3xl">
             <div className="text-xs text-parchment-warm leading-relaxed">
-              <a
-                href={CHAMBER.siteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-parchment hover:text-brass-pale underline underline-offset-4 transition-colors"
-              >
-                © 2026 JP Law Chamber
-              </a>
+              <span className="font-medium text-parchment">© 2026 JP Law Chamber</span>
               <span className="mx-2 text-brass/50" aria-hidden="true">·</span>
               <span>
                 General information only — not legal advice and does not establish an
@@ -314,7 +307,7 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
                 Designed and developed by
               </div>
               <div className="font-serif text-[15px] tracking-[0.04em] text-brass-pale font-medium mt-0.5">
-                GenZLabs
+                © GenZLabs
               </div>
             </div>
           </div>

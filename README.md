@@ -69,7 +69,7 @@ Edit **`src/data/chamberData.ts`**:
 
 1. Save optimized JPEG/WebP images (`<= 1400px` wide) into `public/images/`.
 2. Save matching lightweight thumbnail copies (`~200px` wide) into `public/images/thumbs/`.
-3. Update `HERO_SLIDES` and/or `GALLERY_ITEMS` in `src/data/chamberData.ts` with descriptive `alt` text and `objectPosition` (`'top'` for portraits, `'center'` for wide shots/signboards).
+3. Update `HERO_SLIDES` and/or `GALLERY_ITEMS` in `src/data/chamberData.ts` with descriptive `alt` text and per-image CSS `objectPosition` coordinates (e.g. `'50% 22%'`, `'38% 58%'`, `'50% 48%'`) so human faces and interactions stay cleanly framed inside `aspect-[3/2]` tiles.
 4. Replace `public/images/advocate-john-prasad.jpg` if you obtain a higher-resolution source portrait (`>= 820px` wide).
 
 ## 5. How to Modify Contact Details
@@ -144,6 +144,6 @@ The repository includes an automated GitHub Actions workflow at `.github/workflo
 
 This project is licensed under the [MIT License](./LICENSE) — Copyright (c) 2026 `saran-github232` — JP Law Chamber (Advocate G. John Prasad), `https://saran-github232.github.io/jp-chamber/`.
 
-Designed and developed by **GenZLabs** (seal signature displayed in the footer; replace the inline SVG emblem in `src/components/FaqFooter.tsx` whenever you supply a custom seal graphic).
+Designed and developed by **© GenZLabs** (circular bronze-and-gold seal signature displayed in the footer; replace the inline SVG emblem in `src/components/FaqFooter.tsx` whenever you supply a custom seal graphic).
 
 > **Note:** Website content, photographs, and legal particulars remain subject to the chamber's permissions and **Bar Council of India Rule 36** notice.
