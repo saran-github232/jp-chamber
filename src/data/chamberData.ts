@@ -279,7 +279,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     eyebrow: 'Principal Advocate',
     caption: 'Advocate G. John Prasad',
     captionLine2: 'PhD in Psychology · Pendurthi',
-    objectPosition: '50% 22%',
+    objectPosition: '50% 15%',
   },
   {
     tab: 'Courthouse',

@@ -221,7 +221,7 @@ This repository includes [`vercel.json`](./vercel.json) with full SPA rewrites, 
 - **HTTP & Meta CSP:** Configured identically in both `vercel.json` (real HTTP headers) and `index.html` (`<meta>` fallback for static hosts).
 - **Sandboxed Map Embed:** OpenStreetMap `<iframe>` uses `sandbox="allow-scripts allow-same-origin allow-popups"` and `referrerPolicy="no-referrer-when-downgrade"`.
 - **Safe Links & Zero DOM Sinks:** All `target="_blank"` links enforce `rel="noopener noreferrer"`; `0` `dangerouslySetInnerHTML`/`innerHTML`/`eval`; `npm audit` reports **`0` vulnerabilities**.
-- **Verified Multi-Viewport Quality:** Tested in headless Chromium across `320×640`, `390×844`, `768×1024`, `1440×900`, and `1920×1080` with `0` console/page/network errors (see [`TEST_REPORT.md`](./TEST_REPORT.md)).
+- **Verified Multi-Viewport Quality & Full-Frame Portraits:** Uses an `aspect-square` hero portrait folio on mobile and desktop matching the natural `1:1` source photo so Advocate G. John Prasad's face, collar bands, and robe remain completely uncropped, alongside per-image `objectPosition` tuning across the `6→28` gallery. Tested in headless Chromium across `320×640`, `390×844`, `768×1024`, `1440×900`, and `1920×1080` with `0` console/page/network errors (see [`TEST_REPORT.md`](./TEST_REPORT.md)).
 
 ---
 

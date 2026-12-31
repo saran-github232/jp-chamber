@@ -177,11 +177,11 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
           </div>
         </div>
 
-        {/* Right: Clean, unobstructed portrait folio with GSAP scroll depth & 3-tab selector */}
+        {/* Right: Clean, unobstructed full-frame portrait folio with GSAP scroll depth & 3-tab selector */}
         <div className="hero-portrait-parallax lg:col-span-5 hero-frame-anim order-1 lg:order-2">
-          <figure className="bezel-dark max-w-[380px] sm:max-w-[400px] lg:max-w-[410px] w-full mx-auto lg:ml-auto lg:mr-0 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.65)]">
+          <figure className="bezel-dark max-w-[330px] sm:max-w-[380px] lg:max-w-[410px] w-full mx-auto lg:ml-auto lg:mr-0 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.65)]">
             <div className="bezel-dark-core overflow-hidden bg-emerald-well">
-              <div className="relative aspect-[16/10] sm:aspect-[4/3.6] lg:aspect-[4/3.8] w-full overflow-hidden bg-emerald-abyss">
+              <div className="relative aspect-square w-full overflow-hidden bg-emerald-abyss">
                 {HERO_SLIDES.map((view, i) => (
                   <img
                     key={view.src}
@@ -191,7 +191,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                     loading={i === 0 ? 'eager' : 'lazy'}
                     decoding={i === 0 ? 'sync' : 'async'}
                     fetchPriority={i === 0 ? 'high' : 'low'}
-                    style={{ objectPosition: view.objectPosition ?? '50% 25%' }}
+                    style={{ objectPosition: view.objectPosition ?? '50% 20%' }}
                     className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-700 ease-chamber ${
                       i === viewIdx
                         ? 'opacity-100 scale-100'
