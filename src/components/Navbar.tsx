@@ -145,7 +145,7 @@ export function Navbar({ onNavigate }: { onNavigate: (id: string) => void }) {
         <div
           className={`mx-auto transition-[max-width,border-radius,background-color,box-shadow,padding] duration-500 ease-chamber flex items-center justify-between gap-2 ${
             scrolled
-              ? 'max-w-6xl rounded-full bg-parchment/92 backdrop-blur-xl border border-parchment-border/90 shadow-[0_14px_38px_-20px_rgba(11,41,35,0.28)] px-3 sm:px-5 py-2'
+              ? 'max-w-6xl rounded-full bg-parchment/94 backdrop-blur-xl border border-parchment-border/90 shadow-[0_14px_38px_-20px_rgba(36,26,18,0.28)] px-3 sm:px-5 py-2'
               : 'max-w-[1400px] px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5'
           }`}
         >
@@ -154,9 +154,9 @@ export function Navbar({ onNavigate }: { onNavigate: (id: string) => void }) {
             onClick={(e) => handleAnchorClick(e, 'home')}
             className="flex items-center gap-2.5 sm:gap-3 text-left group min-w-0 shrink"
           >
-            <ChamberCrest size={scrolled ? 34 : 38} />
+            <ChamberCrest size={scrolled ? 36 : 40} />
             <div className="leading-tight min-w-0">
-              <div className="font-sans font-bold tracking-[0.1em] sm:tracking-[0.12em] text-emerald-deep text-xs sm:text-[13px] uppercase truncate">
+              <div className="font-sans font-bold tracking-[0.1em] sm:tracking-[0.12em] text-emerald-deep text-[13px] sm:text-sm uppercase truncate">
                 JP Law Chamber
               </div>
               <div className="text-[11px] tracking-[0.06em] sm:tracking-[0.1em] uppercase text-ink-muted font-medium mt-0.5 truncate">

@@ -8,39 +8,39 @@
 - **Positioning:** Calm, dignified, plain-language legal information and direct enquiry portal serving Pendurthi, Visakhapatnam, and broader Andhra Pradesh (including out-of-station phone/online enquiries).
 
 ## 2. Design Philosophy
-- **Understated Legal Editorial Luxury:** Rejects aggressive litigation sales tropes, neon gradients, and generic SaaS templates in favor of deep emerald chambers, antique brass accents, and warm parchment reading surfaces.
+- **Understated Legal Editorial Luxury:** Rejects aggressive litigation sales tropes, neon gradients, and generic SaaS templates in favor of warm espresso bronze, burnished champagne gold, and soft sand/linen reading surfaces.
 - **Clarity Over Density:** Progressive disclosure keeps complex content manageable (6 core family & matrimonial practice cards by default with search/filter to all 22; 9 curated gallery photos expanding to 28).
 - **Calm, Restrained Motion:** Subtle GPU-composited transitions, scroll-scrubbed connector lines, a 2px reading progress bar, and a lightweight SVG/CSS classical arch & Scales crest backdrop — all strictly guarded by `prefers-reduced-motion: reduce`.
 
 ## 3. Color Palette (Semantic `@theme` Tokens in `src/index.css`)
-Preserves the authentic emerald/brass/parchment identity extracted from `https://jp-law-chambars.vercel.app/` (refined from generic navy suggestions to match existing brand assets):
+Warm legal heritage palette — **Deep Espresso Bronze, Burnished Gold & Sand Linen** (zero green anywhere; all semantic tokens remain wired across every component for single-source theming):
 
 | Token | Hex | Usage |
 | --- | --- | --- |
-| `--color-emerald-abyss` | `#081F1A` | Top utility ribbon, marquee track, lightbox backdrop |
-| `--color-emerald-well` | `#09221D` | Hero slide control bar |
-| `--color-emerald-deep` | `#0B2923` | Primary dark surface (hero, approach, footer, Direct Channels banner), primary buttons |
-| `--color-emerald-rich` | `#123D32` | Dark surface nested cores, button hovers |
-| `--color-emerald-surface` | `#1B5143` | Scrollbar thumb, subtle depth accents |
-| `--color-brass` | `#C7A76C` | Primary dark-surface CTA, progress bar, accent rules |
-| `--color-brass-light` | `#D4B77D` | Brass button hover state |
-| `--color-brass-pale` | `#E6C98D` | Small gold text & icons on dark emerald surfaces |
-| `--color-brass-border` | `#A47B38` | Decorative borders/rules on light parchment surfaces |
-| `--color-brass-deep` | `#7A5921` | **WCAG AA small brass text** on light parchment (`>= 5.6:1`) |
-| `--color-parchment` | `#F8F5ED` | Primary light canvas |
-| `--color-parchment-warm` | `#EDE7DA` | Alternating band tint, category badge fills |
-| `--color-parchment-divider` | `#EAE3D5` | Card internal hairline dividers |
-| `--color-parchment-border` | `#D9D0BD` | Hairline borders on cards, pills, and inputs |
-| `--color-surface` | `#FDFBF6` | Inner card cores, form inputs, floating nav surface |
-| `--color-ink` | `#252B29` | Primary body copy on light surfaces |
-| `--color-ink-secondary` | `#3C4941` | Secondary body copy and nav links |
-| `--color-ink-muted` | `#535A53` | **WCAG AA muted labels** on light surfaces (`>= 5.7:1`) |
-| `--color-placeholder` | `#687068` | Accessible input placeholder text |
-| `--color-mint-pale` | `#DCE5DE` | Hero lede copy on dark emerald |
-| `--color-mint-soft` | `#D2DDD5` | Secondary copy on dark emerald |
-| `--color-mint-muted` | `#C3CEC5` | Muted metadata on dark emerald |
-| `--color-mint-dim` | `#B8C7BE` | Footer sub-links |
-| `--color-whatsapp` / `-hover` | `#1C7C54` / `#166544` | Floating WhatsApp quick action |
+| `--color-emerald-abyss` | `#17110C` | Top utility ribbon, marquee track, lightbox backdrop |
+| `--color-emerald-well` | `#1D150F` | Hero slide metadata & control bars |
+| `--color-emerald-deep` | `#241A12` | Primary dark espresso surface (hero, approach, footer, Direct Channels banner), primary buttons |
+| `--color-emerald-rich` | `#34261B` | Burnished walnut nested cores, button hovers |
+| `--color-emerald-surface` | `#4C3828` | Scrollbar thumb, warm bronze depth accents |
+| `--color-brass` | `#C99E5C` | Primary burnished gold CTA & accent rules |
+| `--color-brass-light` | `#D9B477` | Gold button hover state |
+| `--color-brass-pale` | `#EAD0A0` | Champagne gold text & icons on dark espresso (`>= 10:1`) |
+| `--color-brass-border` | `#A87C3B` | Antique bronze borders/rules on light sand linen |
+| `--color-brass-deep` | `#7D5620` | **WCAG AA+ cognac bronze text** on light linen (`>= 5.8:1`) |
+| `--color-parchment` | `#FAF6EE` | Primary warm cream linen canvas |
+| `--color-parchment-warm` | `#F1E9DC` | Alternating soft sand band tint, badge fills |
+| `--color-parchment-divider` | `#E6DAC7` | Card internal hairline dividers |
+| `--color-parchment-border` | `#D8C8AF` | Warm sand borders on cards, pills, and inputs |
+| `--color-surface` | `#FFFDF8` | Crisp ivory card cores, form inputs, floating nav surface |
+| `--color-ink` | `#2B2118` | Primary espresso ink on light surfaces |
+| `--color-ink-secondary` | `#4A3A2B` | Secondary warm brown-charcoal copy |
+| `--color-ink-muted` | `#635241` | **WCAG AA+ warm taupe muted labels** (`>= 6.1:1`) |
+| `--color-placeholder` | `#7A6754` | Accessible warm taupe placeholder text |
+| `--color-mint-pale` | `#F2EAE0` | Hero lede copy on dark espresso |
+| `--color-mint-soft` | `#E5D9C9` | Secondary copy on dark espresso |
+| `--color-mint-muted` | `#D4C3AE` | Muted metadata on dark espresso |
+| `--color-mint-dim` | `#C7B39B` | Footer sub-links |
+| `--color-whatsapp` / `-hover` | `#C99E5C` / `#D9B477` | Cohesive burnished gold floating WhatsApp quick action |
 | `--color-danger` / `-bg` | `#9F2F2D` / `#FDEBEC` | Form validation error states |
 
 > **Rule:** Never use raw Tailwind hex classes (`bg-[#...]`) in TSX components. Reference semantic `@theme` classes (`bg-emerald-deep`, `text-brass-deep`, etc.).

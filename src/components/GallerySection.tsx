@@ -189,7 +189,7 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
                 type="button"
                 onClick={(e) => openLightbox(globalIndex, e.currentTarget)}
                 aria-label={`View photograph: ${item.label}`}
-                className={`group relative overflow-hidden rounded-2xl border border-parchment-border bg-parchment-warm cursor-pointer text-left transition-[border-color,box-shadow] duration-500 ease-chamber hover:border-brass-border hover:shadow-[0_14px_34px_-18px_rgba(11,41,35,0.35)] ${
+                className={`group relative overflow-hidden rounded-2xl border border-parchment-border bg-parchment-warm cursor-pointer text-left transition-[border-color,box-shadow] duration-500 ease-chamber hover:border-brass-border hover:shadow-[0_14px_34px_-18px_rgba(36,26,18,0.35)] ${
                   isHeroTile
                     ? 'col-span-2 row-span-2 aspect-[4/3] md:aspect-auto'
                     : 'aspect-[4/3]'

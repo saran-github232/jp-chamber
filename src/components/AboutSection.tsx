@@ -109,10 +109,10 @@ export function AboutSection({ onEnquire }: { onEnquire: () => void }) {
                 </div>
                 <div className="px-5 py-4 flex items-center justify-between gap-3 bg-surface">
                   <div>
-                    <div className="font-serif text-base text-emerald-deep font-semibold">
+                    <div className="font-serif text-lg text-emerald-deep font-semibold">
                       {CHAMBER.advocate}
                     </div>
-                    <div className="text-xs text-ink-muted">{CHAMBER.credential}</div>
+                    <div className="text-[13px] text-ink-muted">{CHAMBER.credential}</div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <a

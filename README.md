@@ -78,7 +78,7 @@ Update `phoneDisplay`, `phoneHref`, `whatsappNumber`, `whatsappDefaultUrl`, `ins
 
 ## 6. How to Update Colors and Typography
 
-Edit the `@theme` block inside **`src/index.css`**. All components reference semantic token classes (`bg-emerald-deep`, `text-brass-deep`, `bg-parchment`, `border-parchment-border`, etc.), so updating a token updates the entire site automatically.
+The site uses a cohesive **Warm Espresso Bronze (`#241A12`), Burnished Gold (`#C99E5C` / `#EAD0A0`), and Sand Linen (`#FAF6EE` / `#F1E9DC`)** luxury palette defined in the `@theme` block inside **`src/index.css`**. All components reference semantic token classes, so updating a token updates the entire site automatically.
 - Keep `Playfair Display`, `DM Sans`, and `JetBrains Mono` imports synchronized in `src/main.tsx`.
 - Verify any new color pair maintains at least **4.5:1** contrast for normal text (`3:1` for large text).
 
@@ -131,7 +131,7 @@ The repository includes an automated GitHub Actions workflow at `.github/workflo
 - **Strict Content Security Policy & Referrer Policy:** Configured via `<meta>` tags in `index.html` (`script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self' https://wa.me`, `frame-src https://www.openstreetmap.org`).
 - **Sandboxed Map Embed:** OpenStreetMap `<iframe>` uses `sandbox="allow-scripts allow-same-origin allow-popups"` and `referrerPolicy="no-referrer-when-downgrade"`.
 - **Safe External Links & Clean Dependencies:** All `target="_blank"` links use `rel="noopener noreferrer"`; `0` dangerous DOM sinks (`dangerouslySetInnerHTML`/`innerHTML`/`eval`); `npm audit` reports **`0` vulnerabilities**.
-- **Lightweight Mobile-First Rendering:** Removed the heavy Three.js/WebGL vendor bundle (`~536 KB`) in favor of a pure SVG/CSS classical architectural arch and Scales crest backdrop (`ChamberBackdrop.tsx`) — zero WebGL context loss, instant mobile load, `16px` mobile form inputs (preventing iOS Safari auto-zoom), `100dvh` drawers/lightbox, and `overflow-x-clip` across `320px–1440px+` viewports.
+- **Lightweight Mobile-First Rendering:** Replaced the heavy Three.js/WebGL vendor bundle (`~536 KB`) with a pure SVG/CSS classical architectural arch and Scales crest backdrop (`ChamberBackdrop.tsx`) — zero WebGL context loss, instant mobile load, unobstructed sharp hero portrait card with captions & controls cleanly outside the image, larger mobile typography, `16px` mobile form inputs (preventing iOS Safari auto-zoom), `100dvh` drawers/lightbox, and `overflow-x-clip` across `320px–1440px+` viewports.
 
 ## 11. Maintenance Checklist
 

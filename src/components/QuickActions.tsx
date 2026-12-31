@@ -34,7 +34,7 @@ export function QuickActions() {
           aria-label={`Call ${CHAMBER.phoneDisplay}`}
           title={`Call ${CHAMBER.phoneDisplay}`}
           tabIndex={pastHero ? 0 : -1}
-          className="w-11 h-11 rounded-full bg-emerald-deep/94 backdrop-blur-md border border-brass/45 text-brass-pale flex items-center justify-center shadow-[0_8px_24px_-8px_rgba(11,41,35,0.5)] hover:bg-brass hover:text-emerald-deep transition-[background-color,color] duration-300"
+          className="w-11 h-11 rounded-full bg-emerald-deep/94 backdrop-blur-md border border-brass/45 text-brass-pale flex items-center justify-center shadow-[0_8px_24px_-8px_rgba(36,26,18,0.52)] hover:bg-brass hover:text-emerald-deep transition-[background-color,color] duration-300"
         >
           <Phone size={18} weight="fill" aria-hidden="true" />
         </a>
@@ -45,7 +45,7 @@ export function QuickActions() {
           aria-label="Message JP Law Chamber on WhatsApp"
           title="Message JP Law Chamber on WhatsApp"
           tabIndex={pastHero ? 0 : -1}
-          className="w-12 h-12 rounded-full bg-whatsapp border border-brass-pale/40 text-white flex items-center justify-center shadow-[0_10px_28px_-8px_rgba(11,41,35,0.55)] hover:scale-105 hover:bg-whatsapp-hover transition-[transform,background-color] duration-300"
+          className="w-12 h-12 rounded-full bg-whatsapp border border-brass-pale/55 text-emerald-deep flex items-center justify-center shadow-[0_10px_28px_-8px_rgba(36,26,18,0.55)] hover:scale-105 hover:bg-whatsapp-hover transition-[transform,background-color] duration-300"
         >
           <WhatsappLogo size={22} weight="fill" aria-hidden="true" />
         </a>

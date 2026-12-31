@@ -273,13 +273,13 @@ export const HERO_SLIDES: HeroSlide[] = [
     eyebrow: 'Litigation & counsel',
     caption: 'Dedicated representation',
     captionLine2: 'Across courts in Andhra Pradesh',
-    objectPosition: 'top',
+    objectPosition: 'center',
   },
   {
     src: './images/gallery-04.jpg',
     alt: 'Advocate G. John Prasad seated in a sunlit consultation lounge',
     eyebrow: 'Family & matrimonial',
-    caption: 'Divorce Â· custody Â· maintenance',
+    caption: 'Divorce · custody · maintenance',
     captionLine2: 'Calm, considered guidance',
     objectPosition: 'center',
   },
@@ -352,7 +352,7 @@ export const REVIEWS: ReviewItem[] = [
   {
     name: 'Advanced Dental Care & Soujanya Nursing Home',
     initial: 'A',
-    contributions: '1 review Â· 1 photo',
+    contributions: '1 review · 1 photo',
     date: '11 months ago',
     text: 'Excellent law chamber with highly experienced advocates. They handle cases with professionalism, dedication, and clear communication. Highly recommend for anyone seeking expert legal guidance. Mainly John Prasad garu was critical litigator.',
   },
@@ -412,7 +412,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'How does the enquiry form work?',
     answer:
-      'After checking your details, the form prepares a WhatsApp message draft. You review it inside WhatsApp and tap Send yourself â€” nothing is stored on this website or sent automatically.',
+      'After checking your details, the form prepares a WhatsApp message draft. You review it inside WhatsApp and tap Send yourself — nothing is stored on this website or sent automatically.',
   },
   {
     question: 'Can I call or message the chamber directly?',

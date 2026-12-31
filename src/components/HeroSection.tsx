@@ -92,34 +92,34 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 68% 60% at 72% 38%, rgba(199,167,108,0.12), transparent 62%), radial-gradient(ellipse 55% 55% at 15% 70%, rgba(27,81,67,0.52), transparent 68%)',
+            'radial-gradient(ellipse 68% 58% at 72% 38%, rgba(201,158,92,0.17), transparent 64%), radial-gradient(ellipse 58% 58% at 15% 72%, rgba(120,82,45,0.34), transparent 68%)',
         }}
       />
 
       <ChamberBackdrop />
 
-      <div className="relative z-10 max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-5 sm:pt-9 lg:pt-14 pb-6 sm:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center my-auto">
+      <div className="relative z-10 max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-3.5 sm:pt-9 lg:pt-16 pb-6 sm:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-8 lg:gap-10 items-center my-auto">
         {/* Left: Copy & CTAs */}
-        <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 order-2 lg:order-1 min-w-0">
-          <div className="hero-anim inline-flex items-center gap-2 rounded-full border border-brass/35 bg-emerald-rich/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-brass-pale max-w-full">
+        <div className="lg:col-span-7 space-y-3 sm:space-y-5 order-2 lg:order-1 min-w-0">
+          <div className="hero-anim inline-flex items-center gap-2 rounded-full border border-brass/40 bg-emerald-rich/80 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.13em] sm:tracking-[0.15em] text-brass-pale max-w-full">
             <span className="w-1.5 h-1.5 rounded-full bg-brass shrink-0" aria-hidden="true" />
-            <span className="sm:hidden truncate">Family Law · Legal Info</span>
+            <span className="sm:hidden truncate">Family Law · Legal Guidance</span>
             <span className="hidden sm:inline">Family &amp; Matrimonial Matters · Legal Information</span>
           </div>
 
-          <h1 className="hero-anim font-serif text-[clamp(1.75rem,4.6vw,4.25rem)] leading-[1.09] sm:leading-[1.04] tracking-[-0.025em] text-parchment text-balance">
+          <h1 className="hero-anim font-serif text-[clamp(1.85rem,5vw,4.25rem)] leading-[1.08] sm:leading-[1.04] tracking-[-0.02em] text-parchment text-balance">
             Family matters.{' '}
             <em className="italic text-brass-pale font-normal">Clear legal guidance.</em>{' '}
             A considered next step.
           </h1>
 
-          <p className="hero-anim text-mint-pale text-[14px] sm:text-[17px] leading-[1.55] sm:leading-relaxed max-w-xl">
+          <p className="hero-anim text-mint-pale text-[15px] sm:text-[17.5px] leading-[1.52] sm:leading-relaxed max-w-xl">
             JP Law Chamber in Pendurthi, Visakhapatnam. Find clear general information about
             family and matrimonial matters, civil disputes, property concerns, and phone or
             in-person consultations.
           </p>
 
-          <div className="hero-anim flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-0.5 sm:pt-1">
+          <div className="hero-anim flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-0.5">
             <PillButton variant="gold" onClick={() => onNavigate('services')}>
               Explore practice areas
             </PillButton>
@@ -129,8 +129,8 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
           </div>
 
           <div className="hero-anim bezel-dark max-w-lg">
-            <div className="bezel-dark-core px-4 sm:px-5 py-3.5 flex items-center gap-4">
-              <div className="w-11 h-11 rounded-full bg-brass/15 border border-brass/45 flex items-center justify-center text-brass-pale shrink-0">
+            <div className="bezel-dark-core px-4 sm:px-5 py-4 flex items-center gap-4">
+              <div className="w-11 h-11 rounded-full bg-brass/18 border border-brass/50 flex items-center justify-center text-brass-pale shrink-0">
                 <BookOpen size={20} weight="light" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
@@ -140,7 +140,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                 <div className="font-serif text-lg sm:text-xl text-parchment leading-tight mt-0.5">
                   {CHAMBER.credential}
                 </div>
-                <p className="text-xs text-mint-soft mt-0.5 leading-snug">
+                <p className="text-[13px] sm:text-xs text-mint-soft mt-0.5 leading-snug">
                   {CHAMBER.credentialSub}
                 </p>
               </div>
@@ -190,9 +190,21 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
           <div className="sr-only" aria-live="polite">
             {announcement}
           </div>
-          <div className="bezel-dark max-w-[300px] sm:max-w-[370px] lg:max-w-[390px] w-full mx-auto lg:ml-auto lg:mr-0">
-            <div className="bezel-dark-core overflow-hidden">
-              <div className="relative aspect-[5/4] sm:aspect-[4/4.2] lg:aspect-[4/4.5] w-full overflow-hidden bg-emerald-abyss">
+          <div className="bezel-dark max-w-[380px] sm:max-w-[400px] lg:max-w-[410px] w-full mx-auto lg:ml-auto lg:mr-0">
+            <div className="bezel-dark-core overflow-hidden bg-emerald-well">
+              {/* Clean metadata strip above the photo so the portrait is 100% unobstructed */}
+              <div className="px-3.5 py-1.5 sm:py-2.5 flex items-center justify-between gap-2 border-b border-brass/20 bg-emerald-abyss/80">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-brass-pale truncate">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brass shrink-0" aria-hidden="true" />
+                  {currentSlide.eyebrow}
+                </span>
+                <span className="font-mono text-[11px] text-brass-pale shrink-0">
+                  0{slideIdx + 1} / 0{HERO_SLIDES.length}
+                </span>
+              </div>
+
+              {/* Crisp, completely unobstructed portrait frame (no dark scrim or overlaid buttons) */}
+              <div className="relative aspect-[16/10] sm:aspect-[4/3.6] lg:aspect-[4/3.8] w-full overflow-hidden bg-emerald-abyss">
                 {HERO_SLIDES.map((slide, i) => (
                   <img
                     key={slide.src}
@@ -202,63 +214,54 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                     loading={i === 0 ? 'eager' : 'lazy'}
                     decoding={i === 0 ? 'sync' : 'async'}
                     fetchPriority={i === 0 ? 'high' : 'low'}
-                    className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-1000 ease-chamber ${
+                    className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-700 ease-chamber ${
                       slide.objectPosition === 'center' ? 'object-center' : 'object-top'
                     } ${
                       i === slideIdx
                         ? 'opacity-100 scale-100'
-                        : 'opacity-0 scale-105 pointer-events-none'
+                        : 'opacity-0 scale-[1.03] pointer-events-none'
                     }`}
                   />
                 ))}
-                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-emerald-abyss via-emerald-abyss/70 to-transparent" />
+              </div>
 
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-full bg-emerald-deep/88 border border-brass/40 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-brass-pale">
-                    {currentSlide.eyebrow}
-                  </span>
-                  <span className="rounded-full bg-emerald-deep/88 border border-brass/35 px-2.5 py-1 font-mono text-[11px] text-brass-pale">
-                    0{slideIdx + 1} / 0{HERO_SLIDES.length}
-                  </span>
-                </div>
-
-                <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-serif text-[1.05rem] sm:text-lg text-parchment leading-snug text-balance">
-                      {currentSlide.caption}
+              {/* Clean caption & controls neatly below the photo */}
+              <div className="px-3.5 pt-2 sm:pt-3 pb-0 sm:pb-1 border-t border-brass/20 bg-emerald-well flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-serif text-[1.15rem] sm:text-xl text-parchment leading-snug truncate">
+                    {currentSlide.caption}
+                  </div>
+                  {currentSlide.captionLine2 && (
+                    <div className="text-[13px] text-mint-soft leading-snug truncate">
+                      {currentSlide.captionLine2}
                     </div>
-                    {currentSlide.captionLine2 && (
-                      <div className="text-xs text-mint-soft leading-snug">
-                        {currentSlide.captionLine2}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-0.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={prevSlide}
-                      aria-label="Previous slide"
-                      className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer group"
-                    >
-                      <span className="w-8 h-8 rounded-full border border-brass/50 bg-emerald-deep/85 text-brass-pale flex items-center justify-center group-hover:bg-brass group-hover:text-emerald-deep transition-colors">
-                        <ArrowLeft size={14} weight="bold" aria-hidden="true" />
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={nextSlide}
-                      aria-label="Next slide"
-                      className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer group"
-                    >
-                      <span className="w-8 h-8 rounded-full border border-brass/50 bg-emerald-deep/85 text-brass-pale flex items-center justify-center group-hover:bg-brass group-hover:text-emerald-deep transition-colors">
-                        <ArrowRight size={14} weight="bold" aria-hidden="true" />
-                      </span>
-                    </button>
-                  </div>
+                  )}
+                </div>
+                <div className="flex items-center gap-0.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous slide"
+                    className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer group"
+                  >
+                    <span className="w-9 h-9 rounded-full border border-brass/55 bg-emerald-rich text-brass-pale flex items-center justify-center group-hover:bg-brass group-hover:text-emerald-deep transition-colors">
+                      <ArrowLeft size={15} weight="bold" aria-hidden="true" />
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next slide"
+                    className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer group"
+                  >
+                    <span className="w-9 h-9 rounded-full border border-brass/55 bg-emerald-rich text-brass-pale flex items-center justify-center group-hover:bg-brass group-hover:text-emerald-deep transition-colors">
+                      <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                    </span>
+                  </button>
                 </div>
               </div>
 
-              <div className="px-2.5 sm:px-3.5 py-0.5 sm:py-1.5 flex items-center justify-between gap-2 bg-emerald-well">
+              <div className="px-2.5 sm:px-3.5 py-0.5 flex items-center justify-between gap-2 bg-emerald-well">
                 <button
                   type="button"
                   onClick={() => setManualPaused((p) => !p)}

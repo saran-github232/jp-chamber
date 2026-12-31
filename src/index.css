@@ -1,42 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core Brand Palette — JP Law Chamber (Emerald, Antique Brass, Warm Parchment) */
-  --color-emerald-abyss: #081f1a;
-  --color-emerald-well: #09221d;
-  --color-emerald-deep: #0b2923;
-  --color-emerald-rich: #123d32;
-  --color-emerald-surface: #1b5143;
+  /* Core Brand Palette — JP Law Chamber (Warm Espresso Bronze, Burnished Gold & Sand Linen) */
+  --color-emerald-abyss: #17110c;
+  --color-emerald-well: #1d150f;
+  --color-emerald-deep: #241a12;
+  --color-emerald-rich: #34261b;
+  --color-emerald-surface: #4c3828;
 
-  --color-brass: #c7a76c;
-  --color-brass-light: #d4b77d;
-  --color-brass-pale: #e6c98d;
-  --color-brass-border: #a47b38;
-  --color-brass-deep: #7a5921;
+  --color-brass: #c99e5c;
+  --color-brass-light: #d9b477;
+  --color-brass-pale: #ead0a0;
+  --color-brass-border: #a87c3b;
+  --color-brass-deep: #7d5620;
 
-  --color-parchment: #f8f5ed;
-  --color-parchment-warm: #ede7da;
-  --color-parchment-divider: #eae3d5;
-  --color-parchment-border: #d9d0bd;
-  --color-parchment-map: #e5dec9;
-  --color-parchment-hairline: #dcd5c7;
-  --color-surface: #fdfbf6;
+  --color-parchment: #faf6ee;
+  --color-parchment-warm: #f1e9dc;
+  --color-parchment-divider: #e6dac7;
+  --color-parchment-border: #d8c8af;
+  --color-parchment-map: #e8dec9;
+  --color-parchment-hairline: #ddd0bc;
+  --color-surface: #fffdf8;
 
-  /* Consolidated Text & Foreground Tokens (WCAG AA checked) */
-  --color-ink: #252b29;
-  --color-ink-secondary: #3c4941;
-  --color-ink-muted: #535a53;
-  --color-placeholder: #687068;
+  /* Consolidated Text & Foreground Tokens (WCAG AA+ checked) */
+  --color-ink: #2b2118;
+  --color-ink-secondary: #4a3a2b;
+  --color-ink-muted: #635241;
+  --color-placeholder: #7a6754;
 
-  /* Light-on-Dark Foreground Tints (consolidated from near-duplicate mints) */
-  --color-mint-pale: #dce5de;
-  --color-mint-soft: #d2ddd5;
-  --color-mint-muted: #c3cec5;
-  --color-mint-dim: #b8c7be;
+  /* Light-on-Dark Foreground Tints (warm champagne cream) */
+  --color-mint-pale: #f2eae0;
+  --color-mint-soft: #e5d9c9;
+  --color-mint-muted: #d4c3ae;
+  --color-mint-dim: #c7b39b;
 
-  /* Semantic Action & Status Tokens */
-  --color-whatsapp: #1c7c54;
-  --color-whatsapp-hover: #166544;
+  /* Semantic Action & Status Tokens (burnished gold cohesive theme) */
+  --color-whatsapp: #c99e5c;
+  --color-whatsapp-hover: #d9b477;
   --color-danger: #9f2f2d;
   --color-danger-bg: #fdebec;
 
@@ -99,31 +99,31 @@
 
 @layer components {
   .bezel-light {
-    background: rgba(11, 41, 35, 0.03);
-    border: 1px solid rgba(11, 41, 35, 0.1);
+    background: rgba(36, 26, 18, 0.035);
+    border: 1px solid rgba(36, 26, 18, 0.11);
     padding: 6px;
     border-radius: 1.25rem;
   }
 
   .bezel-light-core {
     background: var(--color-surface);
-    border: 1px solid rgba(217, 208, 189, 0.78);
+    border: 1px solid rgba(216, 200, 175, 0.85);
     border-radius: calc(1.25rem - 6px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px -18px rgba(11, 41, 35, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 28px -18px rgba(36, 26, 18, 0.18);
   }
 
   .bezel-dark {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(199, 167, 108, 0.25);
+    background: rgba(255, 248, 235, 0.045);
+    border: 1px solid rgba(201, 158, 92, 0.28);
     padding: 6px;
     border-radius: 1.25rem;
   }
 
   .bezel-dark-core {
-    background: rgba(18, 61, 50, 0.72);
-    border: 1px solid rgba(199, 167, 108, 0.2);
+    background: rgba(52, 38, 27, 0.78);
+    border: 1px solid rgba(201, 158, 92, 0.22);
     border-radius: calc(1.25rem - 6px);
-    box-shadow: inset 0 1px 0 rgba(230, 201, 141, 0.12);
+    box-shadow: inset 0 1px 0 rgba(234, 208, 160, 0.14);
   }
 
   .skip-link {
