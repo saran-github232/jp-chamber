@@ -32,7 +32,7 @@ export function ApproachSection() {
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: '.approach-grid',
-            start: 'top 78%',
+            start: 'top 90%',
             once: true,
           },
         });

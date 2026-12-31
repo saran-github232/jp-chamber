@@ -68,7 +68,7 @@ export function FaqSection() {
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
                     className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group min-h-[56px]"
                   >
-                    <span className="font-serif text-lg sm:text-xl text-emerald-deep group-hover:text-brass-deep transition-colors">
+                    <span className="font-serif text-base sm:text-xl text-emerald-deep group-hover:text-brass-deep transition-colors">
                       {faq.question}
                     </span>
                     <span className="w-9 h-9 rounded-full border border-parchment-border bg-surface flex items-center justify-center text-emerald-deep shrink-0">
@@ -90,7 +90,7 @@ export function FaqSection() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="text-sm text-ink-secondary leading-relaxed pr-6">
+                      <p className="text-sm text-ink-secondary leading-relaxed pr-2 sm:pr-6">
                         {faq.answer}
                       </p>
                     </div>
@@ -129,7 +129,7 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
   };
 
   return (
-    <footer className="surface-dark bg-emerald-deep text-parchment border-t border-brass/25 pb-24 md:pb-0">
+    <footer className="surface-dark bg-emerald-deep text-parchment border-t border-brass/25 pb-28 md:pb-0">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-18">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-brass/20">
           <div className="lg:col-span-5 space-y-5">
@@ -298,10 +298,10 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
           }}
         >
           <div
-            className="bezel-dark max-w-lg w-full"
+            className="bezel-dark max-w-lg w-full max-h-[90dvh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bezel-dark-core bg-emerald-deep p-6 sm:p-7 space-y-4">
+            <div className="bezel-dark-core bg-emerald-deep p-5 sm:p-7 space-y-4 overflow-y-auto">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-brass-pale">

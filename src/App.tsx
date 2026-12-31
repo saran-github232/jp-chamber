@@ -37,7 +37,7 @@ export function App() {
   );
 
   return (
-    <div className="relative min-h-screen bg-parchment text-ink">
+    <div className="relative min-h-[100dvh] bg-parchment text-ink overflow-x-clip">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

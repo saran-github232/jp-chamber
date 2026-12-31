@@ -10,7 +10,7 @@
 ## 2. Design Philosophy
 - **Understated Legal Editorial Luxury:** Rejects aggressive litigation sales tropes, neon gradients, and generic SaaS templates in favor of deep emerald chambers, antique brass accents, and warm parchment reading surfaces.
 - **Clarity Over Density:** Progressive disclosure keeps complex content manageable (6 core family & matrimonial practice cards by default with search/filter to all 22; 9 curated gallery photos expanding to 28).
-- **Calm, Restrained Motion:** Subtle GPU-composited transitions, scroll-scrubbed connector lines, a 2px reading progress bar, and lazy-loaded Three.js ambient depth — all strictly guarded by `prefers-reduced-motion: reduce`.
+- **Calm, Restrained Motion:** Subtle GPU-composited transitions, scroll-scrubbed connector lines, a 2px reading progress bar, and a lightweight SVG/CSS classical arch & Scales crest backdrop — all strictly guarded by `prefers-reduced-motion: reduce`.
 
 ## 3. Color Palette (Semantic `@theme` Tokens in `src/index.css`)
 Preserves the authentic emerald/brass/parchment identity extracted from `https://jp-law-chambars.vercel.app/` (refined from generic navy suggestions to match existing brand assets):
@@ -43,7 +43,7 @@ Preserves the authentic emerald/brass/parchment identity extracted from `https:/
 | `--color-whatsapp` / `-hover` | `#1C7C54` / `#166544` | Floating WhatsApp quick action |
 | `--color-danger` / `-bg` | `#9F2F2D` / `#FDEBEC` | Form validation error states |
 
-> **Rule:** Never use raw Tailwind hex classes (`bg-[#...]`) in TSX components. Reference semantic `@theme` classes (`bg-emerald-deep`, `text-brass-deep`, etc.). The only raw hexes allowed in TSX are WebGL `THREE.Color(...)` shader values inside `ChamberScene3D.tsx`.
+> **Rule:** Never use raw Tailwind hex classes (`bg-[#...]`) in TSX components. Reference semantic `@theme` classes (`bg-emerald-deep`, `text-brass-deep`, etc.).
 
 ## 4. Typography System
 Self-hosted via `@fontsource` (zero external font blocking or CLS):
@@ -69,7 +69,7 @@ Self-hosted via `@fontsource` (zero external font blocking or CLS):
 
 ## 7. Animation Principles
 - **GPU-Safe Only:** Animate `transform` and `opacity` (and targeted property transitions — zero `transition-all`).
-- **One Authored Moment:** Lazy-loaded Three.js brass rings sculpture with soft radial bokeh motes (hidden on mobile; skipped entirely under `prefers-reduced-motion`).
+- **One Authored Moment:** Pure SVG/CSS neoclassical courthouse arch, fluted pilaster lines, soft ambient lighting, and delicately balanced brass Scales of Justice crest (`ChamberBackdrop.tsx`) — zero WebGL, zero JS animation loop, crisp at every DPR, and positioned cleanly away from mobile headline text.
 - **Reduced Motion:** All GSAP timelines/scroll-scrubs wrapped in `gsap.matchMedia()` for `(prefers-reduced-motion: no-preference)`. Scroll progress bar, smooth scrolling, and hero slideshow auto-advance disable cleanly when reduced motion is requested.
 - **Restrained Easing:** Custom curve `cubic-bezier(0.32, 0.72, 0, 1)` (`.ease-chamber`) and GSAP `power3.out`. Zero bounce/elastic easing.
 

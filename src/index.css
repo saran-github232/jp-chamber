@@ -53,6 +53,8 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -185,5 +187,63 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-chamber-marquee {
     animation: none;
+  }
+}
+
+/* Dignified Hero Architectural Backdrop Animations (pure GPU-safe CSS) */
+@keyframes chamber-arch-draw {
+  from {
+    stroke-dashoffset: 1800;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes chamber-balance-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes chamber-glow-breathe {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.chamber-arch-draw {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 0;
+  animation: chamber-arch-draw 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chamber-arch-delay {
+  animation-delay: 0.22s;
+}
+
+.chamber-balance-sway {
+  animation: chamber-balance-sway 9s ease-in-out infinite;
+}
+
+.chamber-glow {
+  animation: chamber-glow-breathe 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chamber-arch-draw,
+  .chamber-balance-sway,
+  .chamber-glow {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 1;
   }
 }

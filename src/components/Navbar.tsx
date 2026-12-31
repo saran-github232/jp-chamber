@@ -139,27 +139,27 @@ export function Navbar({ onNavigate }: { onNavigate: (id: string) => void }) {
 
       <header
         className={`sticky top-0 z-50 transition-[padding] duration-500 ease-chamber ${
-          scrolled ? 'px-3 sm:px-6 pt-3 pb-2' : 'bg-parchment/95 backdrop-blur-md border-b border-parchment-border/80'
+          scrolled ? 'px-2.5 sm:px-6 pt-2 sm:pt-3 pb-1.5 sm:pb-2' : 'bg-parchment/95 backdrop-blur-md border-b border-parchment-border/80'
         }`}
       >
         <div
-          className={`mx-auto transition-[max-width,border-radius,background-color,box-shadow,padding] duration-500 ease-chamber flex items-center justify-between ${
+          className={`mx-auto transition-[max-width,border-radius,background-color,box-shadow,padding] duration-500 ease-chamber flex items-center justify-between gap-2 ${
             scrolled
-              ? 'max-w-6xl rounded-full bg-parchment/92 backdrop-blur-xl border border-parchment-border/90 shadow-[0_14px_38px_-20px_rgba(11,41,35,0.28)] px-4 sm:px-5 py-2'
-              : 'max-w-[1400px] px-5 sm:px-8 lg:px-12 py-3.5'
+              ? 'max-w-6xl rounded-full bg-parchment/92 backdrop-blur-xl border border-parchment-border/90 shadow-[0_14px_38px_-20px_rgba(11,41,35,0.28)] px-3 sm:px-5 py-2'
+              : 'max-w-[1400px] px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3.5'
           }`}
         >
           <a
             href="#home"
             onClick={(e) => handleAnchorClick(e, 'home')}
-            className="flex items-center gap-3 text-left group shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 text-left group min-w-0 shrink"
           >
-            <ChamberCrest size={scrolled ? 36 : 42} />
-            <div className="leading-tight">
-              <div className="font-sans font-bold tracking-[0.12em] text-emerald-deep text-xs sm:text-[13px] uppercase">
+            <ChamberCrest size={scrolled ? 34 : 38} />
+            <div className="leading-tight min-w-0">
+              <div className="font-sans font-bold tracking-[0.1em] sm:tracking-[0.12em] text-emerald-deep text-xs sm:text-[13px] uppercase truncate">
                 JP Law Chamber
               </div>
-              <div className="text-[11px] tracking-[0.1em] uppercase text-ink-muted font-medium mt-0.5">
+              <div className="text-[11px] tracking-[0.06em] sm:tracking-[0.1em] uppercase text-ink-muted font-medium mt-0.5 truncate">
                 Advocate G. John Prasad
               </div>
             </div>
@@ -199,7 +199,7 @@ export function Navbar({ onNavigate }: { onNavigate: (id: string) => void }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden relative w-11 h-11 rounded-full border border-parchment-border bg-surface flex items-center justify-center cursor-pointer z-[70]"
+            className="lg:hidden relative w-11 h-11 shrink-0 rounded-full border border-parchment-border bg-surface flex items-center justify-center cursor-pointer z-[70]"
           >
             <span
               className={`absolute w-5 h-[1.5px] bg-emerald-deep transition-transform duration-500 ease-chamber ${
@@ -241,7 +241,7 @@ export function Navbar({ onNavigate }: { onNavigate: (id: string) => void }) {
             hamburgerRef.current?.focus();
           }}
         />
-        <div className="relative h-full flex flex-col justify-between px-6 pt-28 pb-10 text-parchment overflow-y-auto">
+        <div className="relative h-[100dvh] flex flex-col justify-between px-5 sm:px-6 pt-24 pb-[calc(2rem+env(safe-area-inset-bottom))] text-parchment overflow-y-auto">
           <nav className="flex flex-col gap-2" aria-label="Mobile Sections">
             {[...NAV_LINKS, { label: 'Contact', id: 'contact' }].map((item, idx) => (
               <a

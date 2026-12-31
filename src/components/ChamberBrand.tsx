@@ -66,7 +66,7 @@ export function PillButton({
 
   const content = (
     <>
-      <span className="font-medium tracking-[0.01em] whitespace-nowrap">{children}</span>
+      <span className="font-medium tracking-[0.01em] text-left leading-tight sm:whitespace-nowrap">{children}</span>
       <span
         className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-500 ease-chamber group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105 ${iconBg[variant]}`}
       >
@@ -75,7 +75,7 @@ export function PillButton({
     </>
   );
 
-  const baseClass = `group inline-flex items-center justify-between gap-3 rounded-full pl-5 pr-1.5 py-1.5 min-h-[44px] text-sm cursor-pointer transition-[transform,background-color,border-color,color] duration-500 ease-chamber active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none ${styles[variant]} ${className}`;
+  const baseClass = `group inline-flex items-center justify-between gap-2.5 sm:gap-3 rounded-full pl-4 sm:pl-5 pr-1.5 py-1.5 min-h-[44px] max-w-full text-sm cursor-pointer transition-[transform,background-color,border-color,color] duration-500 ease-chamber active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none ${styles[variant]} ${className}`;
 
   if (href) {
     return (

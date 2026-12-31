@@ -179,7 +179,7 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5">
           {visibleItems.map((item, idx) => {
             const globalIndex = GALLERY_ITEMS.findIndex((g) => g.id === item.id);
             const isHeroTile = !showAll && idx === 0;
@@ -231,7 +231,7 @@ export function GallerySection({ onEnquire }: { onEnquire: () => void }) {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.label}
-          className="surface-dark fixed inset-0 z-[70] bg-emerald-abyss/96 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6"
+          className="surface-dark fixed inset-0 h-[100dvh] z-[70] bg-emerald-abyss/96 backdrop-blur-xl flex flex-col justify-between px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6"
           onClick={closeLightbox}
         >
           <div

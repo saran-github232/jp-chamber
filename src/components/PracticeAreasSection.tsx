@@ -125,7 +125,7 @@ export function PracticeAreasSection({ onSelectService }: PracticeAreasSectionPr
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search all 22 practice areas..."
                 aria-label="Search all 22 practice areas"
-                className="w-full rounded-full bg-surface border border-parchment-border pl-11 pr-12 py-2.5 text-sm text-ink focus:border-emerald-deep transition-colors min-h-[44px]"
+                className="w-full rounded-full bg-surface border border-parchment-border pl-11 pr-12 py-2.5 text-base sm:text-sm text-ink focus:border-emerald-deep transition-colors min-h-[44px]"
               />
               {searchQuery && (
                 <button

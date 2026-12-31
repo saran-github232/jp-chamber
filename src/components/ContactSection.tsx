@@ -275,7 +275,7 @@ export function ContactSection({ selectedService, selectedNonce }: ContactSectio
   };
 
   const fieldClass = (hasErr: boolean) =>
-    `w-full rounded-xl bg-surface border px-4 py-3 text-sm text-ink transition-colors min-h-[44px] ${
+    `w-full rounded-xl bg-surface border px-4 py-3 text-base sm:text-sm text-ink transition-colors min-h-[44px] ${
       hasErr ? 'border-danger focus:border-danger' : 'border-parchment-border focus:border-emerald-deep'
     }`;
 
@@ -429,7 +429,7 @@ export function ContactSection({ selectedService, selectedNonce }: ContactSectio
                   rel="noopener noreferrer"
                   className="flex items-center justify-between gap-2 rounded-xl bg-parchment border border-parchment-border px-4 py-2.5 text-xs hover:border-brass-border transition-colors min-h-[44px]"
                 >
-                  <span className="inline-flex items-center gap-2 font-medium text-emerald-deep">
+                  <span className="inline-flex items-center gap-2 font-medium text-emerald-deep min-w-0 truncate">
                     <InstagramLogo size={17} weight="fill" className="text-brass-deep" aria-hidden="true" />
                     Instagram: {CHAMBER.instagramHandle}
                   </span>
@@ -779,7 +779,7 @@ export function ContactSection({ selectedService, selectedNonce }: ContactSectio
                     If WhatsApp did not open automatically (some in-app browsers block popups),
                     tap <strong>Open in WhatsApp</strong> below or copy the draft manually.
                   </p>
-                  <pre className="text-xs text-parchment-warm whitespace-pre-wrap font-sans leading-relaxed bg-emerald-abyss rounded-lg p-3.5 border border-brass/25">
+                  <pre className="text-xs text-parchment-warm whitespace-pre-wrap break-words overflow-x-auto font-sans leading-relaxed bg-emerald-abyss rounded-lg p-3.5 border border-brass/25">
                     {draftMessage}
                   </pre>
                   <a

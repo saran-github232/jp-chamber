@@ -7,8 +7,8 @@ Responsive legal information and enquiry website for **JP Law Chamber (Advocate 
 ```text
 john jp chamber/
 ├── index.html                  # Meta tags, Open Graph, Twitter cards, LegalService JSON-LD
-├── package.json                # React 19, Vite, Tailwind CSS v4, GSAP, Three.js, Phosphor Icons
-├── vite.config.ts              # Code splitting (three-vendor, gsap-vendor, icons-vendor)
+├── package.json                # React 19, Vite, Tailwind CSS v4, GSAP, Phosphor Icons
+├── vite.config.ts              # Relative base ('./') & chunk splitting (gsap-vendor, icons-vendor)
 ├── PRODUCT.md                  # Durable product truth & open confirmation items
 ├── DESIGN.md                   # Complete design system & token specification
 ├── AUDIT_REPORT.md             # Technical, accessibility, SEO & BCI Rule 36 compliance audit
@@ -27,7 +27,7 @@ john jp chamber/
     │   └── chamberData.ts      # Single source of truth for ALL chamber content & links
     └── components/
         ├── ChamberBrand.tsx    # ChamberCrest & PillButton components
-        ├── ChamberScene3D.tsx  # Lazy-loaded Three.js ambient brass sculpture
+        ├── ChamberBackdrop.tsx # Lightweight SVG/CSS classical arch & Scales crest backdrop
         ├── ScrollProgress.tsx  # 2px GPU-composited reading progress indicator
         ├── Navbar.tsx          # Utility ribbon, ScrollSpy header, accessible mobile drawer
         ├── HeroSection.tsx     # Editorial hero split, portrait carousel, trust strip
@@ -131,6 +131,7 @@ The repository includes an automated GitHub Actions workflow at `.github/workflo
 - **Strict Content Security Policy & Referrer Policy:** Configured via `<meta>` tags in `index.html` (`script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self' https://wa.me`, `frame-src https://www.openstreetmap.org`).
 - **Sandboxed Map Embed:** OpenStreetMap `<iframe>` uses `sandbox="allow-scripts allow-same-origin allow-popups"` and `referrerPolicy="no-referrer-when-downgrade"`.
 - **Safe External Links & Clean Dependencies:** All `target="_blank"` links use `rel="noopener noreferrer"`; `0` dangerous DOM sinks (`dangerouslySetInnerHTML`/`innerHTML`/`eval`); `npm audit` reports **`0` vulnerabilities**.
+- **Lightweight Mobile-First Rendering:** Removed the heavy Three.js/WebGL vendor bundle (`~536 KB`) in favor of a pure SVG/CSS classical architectural arch and Scales crest backdrop (`ChamberBackdrop.tsx`) — zero WebGL context loss, instant mobile load, `16px` mobile form inputs (preventing iOS Safari auto-zoom), `100dvh` drawers/lightbox, and `overflow-x-clip` across `320px–1440px+` viewports.
 
 ## 11. Maintenance Checklist
 

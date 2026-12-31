@@ -81,7 +81,7 @@ export function ListingReviewsSection() {
                   <p className="text-sm text-ink leading-relaxed">{CHAMBER.address}.</p>
                 </div>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <PillButton
                     variant="emerald"
                     href={CHAMBER.googleDirectionsUrl}
@@ -104,7 +104,7 @@ export function ListingReviewsSection() {
 
             <div className="lg:col-span-7 review-reveal bezel-light flex">
               <div className="bezel-light-core overflow-hidden w-full flex flex-col">
-                <div className="relative flex-1 min-h-[300px] sm:min-h-[360px] bg-parchment-map">
+                <div className="relative flex-1 min-h-[260px] sm:min-h-[360px] bg-parchment-map">
                   <iframe
                     title="Map of JP Law Chamber, Opposite Rythu Bazaar, Pendurthi"
                     src={CHAMBER.mapEmbedUrl}
@@ -249,7 +249,7 @@ export function ListingReviewsSection() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <PillButton
                 variant="gold"
                 href={CHAMBER.whatsappDefaultUrl}

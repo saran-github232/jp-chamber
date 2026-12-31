@@ -42,7 +42,7 @@ export function AboutSection({ onEnquire }: { onEnquire: () => void }) {
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
+            start: 'top 90%',
             once: true,
           },
         });
@@ -196,7 +196,7 @@ export function AboutSection({ onEnquire }: { onEnquire: () => void }) {
               ))}
             </div>
 
-            <div className="about-reveal flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="about-reveal flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <PillButton variant="emerald" onClick={onEnquire}>
                 Make an enquiry
               </PillButton>

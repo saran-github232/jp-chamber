@@ -53,7 +53,7 @@ export function QuickActions() {
 
       <nav
         aria-label="Quick Contact Actions"
-        className="surface-dark md:hidden fixed bottom-0 inset-x-0 z-40 bg-emerald-deep/96 backdrop-blur-xl border-t border-brass/25 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] grid grid-cols-4 gap-1.5"
+        className="surface-dark md:hidden fixed bottom-0 inset-x-0 z-40 bg-emerald-deep/96 backdrop-blur-xl border-t border-brass/25 px-2 sm:px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] grid grid-cols-4 gap-1 sm:gap-1.5"
       >
         <a
           href={CHAMBER.phoneHref}

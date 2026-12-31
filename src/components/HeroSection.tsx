@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import {
@@ -14,22 +14,9 @@ import {
 } from '@phosphor-icons/react';
 import { CHAMBER, HERO_SLIDES } from '../data/chamberData';
 import { PillButton } from './ChamberBrand';
+import { ChamberBackdrop } from './ChamberBackdrop';
 
 gsap.registerPlugin(useGSAP);
-
-// Lazy-load the 536 KB Three.js vendor bundle only when reduced-motion is NOT requested
-const ChamberScene3D = lazy(() =>
-  import('./ChamberScene3D').then((m) => ({ default: m.ChamberScene3D }))
-);
-
-function StaticHeroRings() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute right-[-120px] top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full border border-brass/20" />
-      <div className="absolute right-4 top-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-brass/15" />
-    </div>
-  );
-}
 
 export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }) {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -37,16 +24,13 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
   const [manualPaused, setManualPaused] = useState(false);
   const [interactionPaused, setInteractionPaused] = useState(false);
   const [prefersReduced, setPrefersReduced] = useState(false);
-  const [shouldLoad3D, setShouldLoad3D] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setPrefersReduced(mq.matches);
-    setShouldLoad3D(!mq.matches);
     const onChange = (e: MediaQueryListEvent) => {
       setPrefersReduced(e.matches);
-      if (!e.matches) setShouldLoad3D(true);
     };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -56,22 +40,21 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Keep opacity visible from frame 0 so mobile devices never show a blank/stalled hero
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
         tl.from('.hero-anim', {
-          y: 20,
-          opacity: 0,
-          duration: 0.5,
-          stagger: 0.05,
-          clearProps: 'transform,opacity',
+          y: 14,
+          duration: 0.45,
+          stagger: 0.04,
+          clearProps: 'transform',
         }).from(
           '.hero-frame-anim',
           {
-            scale: 0.97,
-            opacity: 0,
-            duration: 0.6,
-            clearProps: 'transform,opacity',
+            scale: 0.98,
+            duration: 0.5,
+            clearProps: 'transform',
           },
-          '-=0.35'
+          '-=0.3'
         );
       });
     },
@@ -113,36 +96,30 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
         }}
       />
 
-      {shouldLoad3D ? (
-        <Suspense fallback={<StaticHeroRings />}>
-          <ChamberScene3D />
-        </Suspense>
-      ) : (
-        <StaticHeroRings />
-      )}
+      <ChamberBackdrop />
 
-      <div className="relative z-10 max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-7 sm:pt-10 lg:pt-8 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto">
+      <div className="relative z-10 max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-5 sm:pt-9 lg:pt-14 pb-6 sm:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center my-auto">
         {/* Left: Copy & CTAs */}
-        <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
-          <div className="hero-anim inline-flex items-center gap-2.5 rounded-full border border-brass/35 bg-emerald-rich/75 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-brass-pale">
+        <div className="lg:col-span-7 space-y-3.5 sm:space-y-5 order-2 lg:order-1 min-w-0">
+          <div className="hero-anim inline-flex items-center gap-2 rounded-full border border-brass/35 bg-emerald-rich/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-brass-pale max-w-full">
             <span className="w-1.5 h-1.5 rounded-full bg-brass shrink-0" aria-hidden="true" />
-            <span className="sm:hidden">Family Law · Legal Information</span>
+            <span className="sm:hidden truncate">Family Law · Legal Info</span>
             <span className="hidden sm:inline">Family &amp; Matrimonial Matters · Legal Information</span>
           </div>
 
-          <h1 className="hero-anim font-serif text-[clamp(2.2rem,4.6vw,4.25rem)] leading-[1.04] tracking-[-0.025em] text-parchment text-balance">
+          <h1 className="hero-anim font-serif text-[clamp(1.75rem,4.6vw,4.25rem)] leading-[1.09] sm:leading-[1.04] tracking-[-0.025em] text-parchment text-balance">
             Family matters.{' '}
             <em className="italic text-brass-pale font-normal">Clear legal guidance.</em>{' '}
             A considered next step.
           </h1>
 
-          <p className="hero-anim text-mint-pale text-[15px] sm:text-[17px] leading-relaxed max-w-xl">
+          <p className="hero-anim text-mint-pale text-[14px] sm:text-[17px] leading-[1.55] sm:leading-relaxed max-w-xl">
             JP Law Chamber in Pendurthi, Visakhapatnam. Find clear general information about
             family and matrimonial matters, civil disputes, property concerns, and phone or
             in-person consultations.
           </p>
 
-          <div className="hero-anim flex flex-wrap items-center gap-3 pt-1">
+          <div className="hero-anim flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-0.5 sm:pt-1">
             <PillButton variant="gold" onClick={() => onNavigate('services')}>
               Explore practice areas
             </PillButton>
@@ -213,9 +190,9 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
           <div className="sr-only" aria-live="polite">
             {announcement}
           </div>
-          <div className="bezel-dark max-w-[390px] w-full mx-auto lg:ml-auto lg:mr-0">
+          <div className="bezel-dark max-w-[300px] sm:max-w-[370px] lg:max-w-[390px] w-full mx-auto lg:ml-auto lg:mr-0">
             <div className="bezel-dark-core overflow-hidden">
-              <div className="relative aspect-[4/3] sm:aspect-[4/4.2] lg:aspect-[4/4.5] w-full overflow-hidden bg-emerald-abyss">
+              <div className="relative aspect-[5/4] sm:aspect-[4/4.2] lg:aspect-[4/4.5] w-full overflow-hidden bg-emerald-abyss">
                 {HERO_SLIDES.map((slide, i) => (
                   <img
                     key={slide.src}
@@ -281,7 +258,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                 </div>
               </div>
 
-              <div className="px-3.5 py-1.5 flex items-center justify-between gap-2 bg-emerald-well">
+              <div className="px-2.5 sm:px-3.5 py-0.5 sm:py-1.5 flex items-center justify-between gap-2 bg-emerald-well">
                 <button
                   type="button"
                   onClick={() => setManualPaused((p) => !p)}
@@ -323,7 +300,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
       </div>
 
       <div className="relative z-10 border-t border-brass/20 bg-emerald-abyss/80">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-4 grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 items-center">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-6 items-center">
           <div>
             <div className="text-[11px] font-mono uppercase tracking-[0.15em] text-brass-pale">
               Local presence
