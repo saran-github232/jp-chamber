@@ -159,7 +159,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                 ))}
               </div>
 
-              <figcaption className="px-4 py-3 border-t border-brass/20 bg-emerald-well space-y-2.5">
+              <figcaption className="px-3 sm:px-4 py-3 border-t border-brass/20 bg-emerald-well space-y-2.5">
                 <div className="min-w-0">
                   <div className="font-serif text-[1.15rem] sm:text-xl text-parchment leading-snug">
                     {currentView.caption}
@@ -173,7 +173,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                 <div
                   role="tablist"
                   aria-label="Featured chamber views"
-                  className="flex items-center gap-1.5 border-t border-brass/15 pt-2.5"
+                  className="grid grid-cols-3 gap-1 sm:gap-1.5 border-t border-brass/15 pt-2.5"
                 >
                   {HERO_SLIDES.map((view, i) => {
                     const active = i === viewIdx;
@@ -184,7 +184,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (id: string) => void }
                         role="tab"
                         aria-selected={active}
                         onClick={() => setViewIdx(i)}
-                        className={`flex-1 rounded-full px-2.5 py-2 text-[11px] font-mono uppercase tracking-[0.12em] transition-colors cursor-pointer min-h-[38px] ${
+                        className={`min-w-0 rounded-full px-1 sm:px-2.5 py-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.05em] sm:tracking-[0.11em] transition-colors cursor-pointer min-h-[38px] flex items-center justify-center ${
                           active
                             ? 'bg-brass text-emerald-deep font-semibold'
                             : 'bg-emerald-rich/55 text-mint-soft hover:text-brass-pale hover:bg-emerald-rich'

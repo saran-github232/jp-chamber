@@ -329,38 +329,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: 'adv-jp', src: './images/advocate-john-prasad.jpg', thumbSrc: './images/thumbs/advocate-john-prasad.jpg', alt: 'Close-up portrait of Advocate G. John Prasad in advocate robes', featured: false, label: 'Advocate Portrait (Robes)' },
 ];
 
-export interface ReviewItem {
-  name: string;
-  initial: string;
-  contributions: string;
-  date: string;
-  text: string;
-}
-
-export const REVIEWS: ReviewItem[] = [
-  {
-    name: 'B Joshna',
-    initial: 'B',
-    contributions: '1 review',
-    date: '5 months ago',
-    text: 'Advocate John Prasad garu is a very good person. He always carries a pleasant smile, which gives a lot of comfort and confidence. There is something truly special and magical about him.',
-  },
-  {
-    name: 'Advanced Dental Care & Soujanya Nursing Home',
-    initial: 'A',
-    contributions: '1 review · 1 photo',
-    date: '11 months ago',
-    text: 'Excellent law chamber with highly experienced advocates. They handle cases with professionalism, dedication, and clear communication. Highly recommend for anyone seeking expert legal guidance. Mainly John Prasad garu was critical litigator.',
-  },
-  {
-    name: 'Yeddu Joshna',
-    initial: 'Y',
-    contributions: '3 reviews',
-    date: 'a year ago',
-    text: 'I would recommend G. John Prasad garu to anyone looking for an advocate, my experience with their lawfirm was like no other, they were very compassionate. They take you through each and every step of your case very patiently answering all the questions.',
-  },
-];
-
 export interface ApproachStep {
   number: string;
   title: string;
