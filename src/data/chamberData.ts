@@ -1,4 +1,4 @@
-export const CHAMBER = {
+﻿export const CHAMBER = {
   name: 'JP Law Chamber',
   advocate: 'Advocate G. John Prasad',
   credential: 'PhD in Psychology',
@@ -262,7 +262,7 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    src: '/images/advocate-john-prasad.jpg',
+    src: './images/advocate-john-prasad.jpg',
     alt: 'Advocate G. John Prasad smiling in advocate robes',
     eyebrow: 'Pendurthi, Vizag',
     caption: 'Advocate G. John Prasad',
@@ -270,7 +270,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     objectPosition: 'top',
   },
   {
-    src: '/images/gallery-07.jpg',
+    src: './images/gallery-07.jpg',
     alt: 'Advocate G. John Prasad in robes outside the courthouse columns',
     eyebrow: 'Litigation & counsel',
     caption: 'Dedicated representation',
@@ -278,15 +278,15 @@ export const HERO_SLIDES: HeroSlide[] = [
     objectPosition: 'top',
   },
   {
-    src: '/images/gallery-04.jpg',
+    src: './images/gallery-04.jpg',
     alt: 'Advocate G. John Prasad seated in a sunlit consultation lounge',
     eyebrow: 'Family & matrimonial',
-    caption: 'Divorce · custody · maintenance',
+    caption: 'Divorce Â· custody Â· maintenance',
     captionLine2: 'Calm, considered guidance',
     objectPosition: 'center',
   },
   {
-    src: '/images/1000019697.jpg',
+    src: './images/1000019697.jpg',
     alt: 'JP Law Chamber exterior signboard in Pendurthi, Visakhapatnam',
     eyebrow: 'Visit the chamber',
     caption: 'Opposite Rythu Bazaar',
@@ -305,34 +305,34 @@ export interface GalleryItem {
 }
 
 export const GALLERY_ITEMS: GalleryItem[] = [
-  { id: 'g-07', src: '/images/gallery-07.jpg', thumbSrc: '/images/thumbs/gallery-07.jpg', alt: 'Advocate G. John Prasad in robes outside the courthouse', featured: true, label: 'Courthouse & Practice' },
-  { id: 'g-04', src: '/images/gallery-04.jpg', thumbSrc: '/images/thumbs/gallery-04.jpg', alt: 'Advocate G. John Prasad seated in a sunlit lounge', featured: true, label: 'Advocate Portrait' },
-  { id: 'g-01', src: '/images/gallery-01.jpg', thumbSrc: '/images/thumbs/gallery-01.jpg', alt: 'Advocate G. John Prasad presenting a gift with guests at the chamber', featured: true, label: 'Chamber Reception' },
-  { id: 'p-697', src: '/images/1000019697.jpg', thumbSrc: '/images/thumbs/1000019697.jpg', alt: 'JP Law Chamber signboard in Pendurthi, Visakhapatnam', featured: true, label: 'Chamber Exterior' },
-  { id: 'g-06', src: '/images/gallery-06.jpg', thumbSrc: '/images/thumbs/gallery-06.jpg', alt: 'Team gathering celebrating a milestone at JP Law Chamber', featured: true, label: 'Chamber Milestone' },
-  { id: 'g-08', src: '/images/gallery-08.jpg', thumbSrc: '/images/thumbs/gallery-08.jpg', alt: 'Ribbon-cutting inauguration of JP Law Chamber with family and guests', featured: true, label: 'Chamber Inauguration' },
-  { id: 'g-03', src: '/images/gallery-03.jpg', thumbSrc: '/images/thumbs/gallery-03.jpg', alt: 'Advocate G. John Prasad receiving flowers with family outside the chamber', featured: true, label: 'Community Welcome' },
-  { id: 'p-601', src: '/images/1000019601.jpg', thumbSrc: '/images/thumbs/1000019601.jpg', alt: 'Floral felicitation with a senior colleague inside the chamber', featured: true, label: 'Chamber Felicitation' },
-  { id: 'p-638', src: '/images/1000019638.jpg', thumbSrc: '/images/thumbs/1000019638.jpg', alt: 'Advocates standing together in front of award displays', featured: true, label: 'Legal Services Event' },
-  { id: 'p-667', src: '/images/1000019667.jpg', thumbSrc: '/images/thumbs/1000019667.jpg', alt: 'Guests presenting a bouquet inside JP Law Chamber', featured: false, label: 'Office Visit' },
-  { id: 'p-669', src: '/images/1000019669.jpg', thumbSrc: '/images/thumbs/1000019669.jpg', alt: 'Advocate G. John Prasad greeting a guest in the library office', featured: false, label: 'Library Greeting' },
-  { id: 'p-672', src: '/images/1000019672.jpg', thumbSrc: '/images/thumbs/1000019672.jpg', alt: 'Group photograph outside the chamber premises at dusk', featured: false, label: 'Evening Gathering' },
-  { id: 'p-674', src: '/images/1000019674.jpg', thumbSrc: '/images/thumbs/1000019674.jpg', alt: 'Senior guest seated during the chamber inauguration', featured: false, label: 'Inauguration Guest' },
-  { id: 'p-682', src: '/images/1000019682.jpg', thumbSrc: '/images/thumbs/1000019682.jpg', alt: 'Advocates seated together outside the Principal District and Sessions Court', featured: false, label: 'District Court Bench' },
-  { id: 'p-683', src: '/images/1000019683.jpg', thumbSrc: '/images/thumbs/1000019683.jpg', alt: 'Advocate G. John Prasad standing in the courthouse courtyard', featured: false, label: 'Courtyard Visit' },
-  { id: 'p-685', src: '/images/1000019685.jpg', thumbSrc: '/images/thumbs/1000019685.jpg', alt: 'Advocate G. John Prasad with colleagues and families at a hall function', featured: false, label: 'Community Function' },
-  { id: 'p-686', src: '/images/1000019686.jpg', thumbSrc: '/images/thumbs/1000019686.jpg', alt: 'Group of advocates standing in robes on the court lawn', featured: false, label: 'Advocate Colleagues' },
-  { id: 'p-687', src: '/images/1000019687.jpg', thumbSrc: '/images/thumbs/1000019687.jpg', alt: 'Advocates meeting inside a legal library room', featured: false, label: 'Law Library Meeting' },
-  { id: 'p-688', src: '/images/1000019688.jpg', thumbSrc: '/images/thumbs/1000019688.jpg', alt: 'Outdoor conversation with visitors near the Pendurthi chamber', featured: false, label: 'Pendurthi Street' },
-  { id: 'p-690', src: '/images/1000019690.jpg', thumbSrc: '/images/thumbs/1000019690.jpg', alt: 'Group portrait of senior advocates and guests seated indoors', featured: false, label: 'Association Portrait' },
-  { id: 'p-691', src: '/images/1000019691.jpg', thumbSrc: '/images/thumbs/1000019691.jpg', alt: 'Exchanging flowers during the chamber opening outside', featured: false, label: 'Opening Wishes' },
-  { id: 'p-693', src: '/images/1000019693.jpg', thumbSrc: '/images/thumbs/1000019693.jpg', alt: 'Advocate G. John Prasad congratulated with a garland inside the library', featured: false, label: 'Felicitation Moment' },
-  { id: 'p-694', src: '/images/1000019694.jpg', thumbSrc: '/images/thumbs/1000019694.jpg', alt: 'Group photograph beneath a Visakhapatnam District Court banner', featured: false, label: 'District Court Visit' },
-  { id: 'p-695', src: '/images/1000019695.jpg', thumbSrc: '/images/thumbs/1000019695.jpg', alt: 'Advocates lined up in court robes on a checkered plaza', featured: false, label: 'Court Plaza Group' },
-  { id: 'p-699', src: '/images/1000019699.jpg', thumbSrc: '/images/thumbs/1000019699.jpg', alt: 'Cutting the inauguration ribbon at JP Law Chamber entrance', featured: false, label: 'Chamber Opening' },
-  { id: 'p-701', src: '/images/1000019701.jpg', thumbSrc: '/images/thumbs/1000019701.jpg', alt: 'Visitors and colleagues gathered around the chamber desk', featured: false, label: 'Desk Greeting' },
-  { id: 'p-704', src: '/images/1000019704.jpg', thumbSrc: '/images/thumbs/1000019704.jpg', alt: 'Advocate G. John Prasad presenting a keepsake box with a guest', featured: false, label: 'Guest Appreciation' },
-  { id: 'adv-jp', src: '/images/advocate-john-prasad.jpg', thumbSrc: '/images/thumbs/advocate-john-prasad.jpg', alt: 'Close-up portrait of Advocate G. John Prasad in advocate robes', featured: false, label: 'Advocate Portrait (Robes)' },
+  { id: 'g-07', src: './images/gallery-07.jpg', thumbSrc: './images/thumbs/gallery-07.jpg', alt: 'Advocate G. John Prasad in robes outside the courthouse', featured: true, label: 'Courthouse & Practice' },
+  { id: 'g-04', src: './images/gallery-04.jpg', thumbSrc: './images/thumbs/gallery-04.jpg', alt: 'Advocate G. John Prasad seated in a sunlit lounge', featured: true, label: 'Advocate Portrait' },
+  { id: 'g-01', src: './images/gallery-01.jpg', thumbSrc: './images/thumbs/gallery-01.jpg', alt: 'Advocate G. John Prasad presenting a gift with guests at the chamber', featured: true, label: 'Chamber Reception' },
+  { id: 'p-697', src: './images/1000019697.jpg', thumbSrc: './images/thumbs/1000019697.jpg', alt: 'JP Law Chamber signboard in Pendurthi, Visakhapatnam', featured: true, label: 'Chamber Exterior' },
+  { id: 'g-06', src: './images/gallery-06.jpg', thumbSrc: './images/thumbs/gallery-06.jpg', alt: 'Team gathering celebrating a milestone at JP Law Chamber', featured: true, label: 'Chamber Milestone' },
+  { id: 'g-08', src: './images/gallery-08.jpg', thumbSrc: './images/thumbs/gallery-08.jpg', alt: 'Ribbon-cutting inauguration of JP Law Chamber with family and guests', featured: true, label: 'Chamber Inauguration' },
+  { id: 'g-03', src: './images/gallery-03.jpg', thumbSrc: './images/thumbs/gallery-03.jpg', alt: 'Advocate G. John Prasad receiving flowers with family outside the chamber', featured: true, label: 'Community Welcome' },
+  { id: 'p-601', src: './images/1000019601.jpg', thumbSrc: './images/thumbs/1000019601.jpg', alt: 'Floral felicitation with a senior colleague inside the chamber', featured: true, label: 'Chamber Felicitation' },
+  { id: 'p-638', src: './images/1000019638.jpg', thumbSrc: './images/thumbs/1000019638.jpg', alt: 'Advocates standing together in front of award displays', featured: true, label: 'Legal Services Event' },
+  { id: 'p-667', src: './images/1000019667.jpg', thumbSrc: './images/thumbs/1000019667.jpg', alt: 'Guests presenting a bouquet inside JP Law Chamber', featured: false, label: 'Office Visit' },
+  { id: 'p-669', src: './images/1000019669.jpg', thumbSrc: './images/thumbs/1000019669.jpg', alt: 'Advocate G. John Prasad greeting a guest in the library office', featured: false, label: 'Library Greeting' },
+  { id: 'p-672', src: './images/1000019672.jpg', thumbSrc: './images/thumbs/1000019672.jpg', alt: 'Group photograph outside the chamber premises at dusk', featured: false, label: 'Evening Gathering' },
+  { id: 'p-674', src: './images/1000019674.jpg', thumbSrc: './images/thumbs/1000019674.jpg', alt: 'Senior guest seated during the chamber inauguration', featured: false, label: 'Inauguration Guest' },
+  { id: 'p-682', src: './images/1000019682.jpg', thumbSrc: './images/thumbs/1000019682.jpg', alt: 'Advocates seated together outside the Principal District and Sessions Court', featured: false, label: 'District Court Bench' },
+  { id: 'p-683', src: './images/1000019683.jpg', thumbSrc: './images/thumbs/1000019683.jpg', alt: 'Advocate G. John Prasad standing in the courthouse courtyard', featured: false, label: 'Courtyard Visit' },
+  { id: 'p-685', src: './images/1000019685.jpg', thumbSrc: './images/thumbs/1000019685.jpg', alt: 'Advocate G. John Prasad with colleagues and families at a hall function', featured: false, label: 'Community Function' },
+  { id: 'p-686', src: './images/1000019686.jpg', thumbSrc: './images/thumbs/1000019686.jpg', alt: 'Group of advocates standing in robes on the court lawn', featured: false, label: 'Advocate Colleagues' },
+  { id: 'p-687', src: './images/1000019687.jpg', thumbSrc: './images/thumbs/1000019687.jpg', alt: 'Advocates meeting inside a legal library room', featured: false, label: 'Law Library Meeting' },
+  { id: 'p-688', src: './images/1000019688.jpg', thumbSrc: './images/thumbs/1000019688.jpg', alt: 'Outdoor conversation with visitors near the Pendurthi chamber', featured: false, label: 'Pendurthi Street' },
+  { id: 'p-690', src: './images/1000019690.jpg', thumbSrc: './images/thumbs/1000019690.jpg', alt: 'Group portrait of senior advocates and guests seated indoors', featured: false, label: 'Association Portrait' },
+  { id: 'p-691', src: './images/1000019691.jpg', thumbSrc: './images/thumbs/1000019691.jpg', alt: 'Exchanging flowers during the chamber opening outside', featured: false, label: 'Opening Wishes' },
+  { id: 'p-693', src: './images/1000019693.jpg', thumbSrc: './images/thumbs/1000019693.jpg', alt: 'Advocate G. John Prasad congratulated with a garland inside the library', featured: false, label: 'Felicitation Moment' },
+  { id: 'p-694', src: './images/1000019694.jpg', thumbSrc: './images/thumbs/1000019694.jpg', alt: 'Group photograph beneath a Visakhapatnam District Court banner', featured: false, label: 'District Court Visit' },
+  { id: 'p-695', src: './images/1000019695.jpg', thumbSrc: './images/thumbs/1000019695.jpg', alt: 'Advocates lined up in court robes on a checkered plaza', featured: false, label: 'Court Plaza Group' },
+  { id: 'p-699', src: './images/1000019699.jpg', thumbSrc: './images/thumbs/1000019699.jpg', alt: 'Cutting the inauguration ribbon at JP Law Chamber entrance', featured: false, label: 'Chamber Opening' },
+  { id: 'p-701', src: './images/1000019701.jpg', thumbSrc: './images/thumbs/1000019701.jpg', alt: 'Visitors and colleagues gathered around the chamber desk', featured: false, label: 'Desk Greeting' },
+  { id: 'p-704', src: './images/1000019704.jpg', thumbSrc: './images/thumbs/1000019704.jpg', alt: 'Advocate G. John Prasad presenting a keepsake box with a guest', featured: false, label: 'Guest Appreciation' },
+  { id: 'adv-jp', src: './images/advocate-john-prasad.jpg', thumbSrc: './images/thumbs/advocate-john-prasad.jpg', alt: 'Close-up portrait of Advocate G. John Prasad in advocate robes', featured: false, label: 'Advocate Portrait (Robes)' },
 ];
 
 export interface ReviewItem {
@@ -354,7 +354,7 @@ export const REVIEWS: ReviewItem[] = [
   {
     name: 'Advanced Dental Care & Soujanya Nursing Home',
     initial: 'A',
-    contributions: '1 review · 1 photo',
+    contributions: '1 review Â· 1 photo',
     date: '11 months ago',
     text: 'Excellent law chamber with highly experienced advocates. They handle cases with professionalism, dedication, and clear communication. Highly recommend for anyone seeking expert legal guidance. Mainly John Prasad garu was critical litigator.',
   },
@@ -414,7 +414,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'How does the enquiry form work?',
     answer:
-      'After checking your details, the form prepares a WhatsApp message draft. You review it inside WhatsApp and tap Send yourself — nothing is stored on this website or sent automatically.',
+      'After checking your details, the form prepares a WhatsApp message draft. You review it inside WhatsApp and tap Send yourself â€” nothing is stored on this website or sent automatically.',
   },
   {
     question: 'Can I call or message the chamber directly?',

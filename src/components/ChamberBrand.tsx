@@ -12,7 +12,11 @@ export function ChamberCrest({ size = 40, dark = true }: { size?: number; dark?:
       }`}
       aria-hidden="true"
     >
-      <img src="/favicon.svg" alt="" className="w-full h-full object-contain p-1" />
+      <img
+        src={`${import.meta.env.BASE_URL}favicon.svg`}
+        alt=""
+        className="w-full h-full object-contain p-1"
+      />
     </div>
   );
 }

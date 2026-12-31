@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // Relative base ensures assets work on GitHub Pages (/jp-chamber/), Hostinger, and root domains
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     outDir: 'dist',
