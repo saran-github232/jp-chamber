@@ -10,7 +10,7 @@
 ## 2. Design Philosophy
 - **Understated Legal Editorial Luxury:** Rejects aggressive litigation sales tropes, neon gradients, and generic SaaS templates in favor of warm espresso bronze, burnished champagne gold, and soft sand/linen reading surfaces.
 - **Clarity Over Density:** Progressive disclosure keeps complex content manageable (expandable hairline-ruled Practice Docket across 6 core family & matrimonial matters by default, searchable to all 22; 6 curated gallery photos expanding to 28).
-- **Calm, Restrained Motion:** Subtle GPU-composited transitions, scroll-scrubbed connector lines, a 2px reading progress bar, and a lightweight SVG/CSS classical arch & Scales crest backdrop — all strictly guarded by `prefers-reduced-motion: reduce`.
+- **Calm, Restrained Motion:** Subtle GPU-composited transitions, atmospheric warm chamber lighting, GSAP ScrollTrigger editorial rule draw and desktop parallax depth, and a 2px reading progress bar — zero decorative background wireframes/arches, and strictly guarded by `prefers-reduced-motion: reduce`.
 
 ## 3. Color Palette (Semantic `@theme` Tokens in `src/index.css`)
 Warm legal heritage palette — **Deep Espresso Bronze, Burnished Gold & Sand Linen** (zero green anywhere; all semantic tokens remain wired across every component for single-source theming):
@@ -69,7 +69,7 @@ Self-hosted via `@fontsource` (zero external font blocking or CLS):
 
 ## 7. Animation Principles
 - **GPU-Safe Only:** Animate `transform` and `opacity` (and targeted property transitions — zero `transition-all`).
-- **One Authored Moment:** Pure SVG/CSS neoclassical courthouse arch, fluted pilaster lines, soft ambient lighting, and delicately balanced brass Scales of Justice crest (`ChamberBackdrop.tsx`) — zero WebGL, zero JS animation loop, crisp at every DPR, and positioned cleanly away from mobile headline text.
+- **One Authored Moment:** Clean atmospheric warm espresso lighting paired with subtle GSAP ScrollTrigger depth — zero distracting SVG rings, dashed arches, or WebGL clutter behind text or portraits.
 - **Reduced Motion:** All GSAP timelines/scroll-scrubs wrapped in `gsap.matchMedia()` for `(prefers-reduced-motion: no-preference)`. Scroll progress bar and smooth scrolling disable cleanly when reduced motion is requested.
 - **Restrained Easing:** Custom curve `cubic-bezier(0.32, 0.72, 0, 1)` (`.ease-chamber`) and GSAP `power3.out`. Zero bounce/elastic easing.
 

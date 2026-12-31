@@ -165,60 +165,27 @@
   background: var(--color-emerald-deep);
 }
 
-/* Dignified Hero Architectural Backdrop Animations (pure GPU-safe CSS) */
-@keyframes chamber-arch-draw {
-  from {
-    stroke-dashoffset: 1800;
-    opacity: 0.25;
+/* Editorial Motion — Warm Chamber Library Light & Subtle Gold Sheen (GPU-safe) */
+@keyframes chamber-ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
   }
-  to {
-    stroke-dashoffset: 0;
+  50% {
+    transform: translate3d(-2%, 2.5%, 0) scale(1.06);
     opacity: 1;
   }
 }
 
-@keyframes chamber-balance-sway {
-  0%, 100% {
-    transform: rotate(-1.6deg);
-  }
-  50% {
-    transform: rotate(1.6deg);
-  }
-}
-
-@keyframes chamber-glow-breathe {
-  0%, 100% {
-    opacity: 0.72;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.chamber-arch-draw {
-  stroke-dasharray: 1800;
-  stroke-dashoffset: 0;
-  animation: chamber-arch-draw 2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.chamber-arch-delay {
-  animation-delay: 0.22s;
-}
-
-.chamber-balance-sway {
-  animation: chamber-balance-sway 9s ease-in-out infinite;
-}
-
-.chamber-glow {
-  animation: chamber-glow-breathe 8s ease-in-out infinite;
+.chamber-ambient-light {
+  animation: chamber-ambient-drift 14s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chamber-arch-draw,
-  .chamber-balance-sway,
-  .chamber-glow {
+  .chamber-ambient-light {
     animation: none;
-    stroke-dasharray: none;
-    opacity: 1;
+    transform: none;
+    opacity: 0.9;
   }
 }

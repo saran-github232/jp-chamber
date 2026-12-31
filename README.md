@@ -27,7 +27,6 @@ john jp chamber/
     │   └── chamberData.ts      # Single source of truth for ALL chamber content & links
     └── components/
         ├── ChamberBrand.tsx    # ChamberCrest & PillButton components
-        ├── ChamberBackdrop.tsx # Lightweight SVG/CSS classical arch & Scales crest backdrop
         ├── ScrollProgress.tsx  # 2px GPU-composited reading progress indicator
         ├── Navbar.tsx          # Utility ribbon, ScrollSpy header, accessible mobile drawer
         ├── HeroSection.tsx     # Original editorial hero, 3-tab portrait folio (Portrait/Courthouse/Chamber)
@@ -131,7 +130,7 @@ The repository includes an automated GitHub Actions workflow at `.github/workflo
 - **Strict Content Security Policy & Referrer Policy:** Configured via `<meta>` tags in `index.html` (`script-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self' https://wa.me`, `frame-src https://www.openstreetmap.org`).
 - **Sandboxed Map Embed:** OpenStreetMap `<iframe>` uses `sandbox="allow-scripts allow-same-origin allow-popups"` and `referrerPolicy="no-referrer-when-downgrade"`.
 - **Safe External Links & Clean Dependencies:** All `target="_blank"` links use `rel="noopener noreferrer"`; `0` dangerous DOM sinks (`dangerouslySetInnerHTML`/`innerHTML`/`eval`); `npm audit` reports **`0` vulnerabilities**.
-- **Lightweight Mobile-First Rendering:** Replaced the heavy Three.js/WebGL vendor bundle (`~536 KB`) with a pure SVG/CSS classical architectural arch and Scales crest backdrop (`ChamberBackdrop.tsx`) — zero WebGL context loss, instant mobile load, unobstructed sharp hero portrait card with captions & controls cleanly outside the image, larger mobile typography, `16px` mobile form inputs (preventing iOS Safari auto-zoom), `100dvh` drawers/lightbox, and `overflow-x-clip` across `320px–1440px+` viewports.
+- **Lightweight Mobile-First Rendering & Editorial Motion:** Zero WebGL and zero background wireframe/arch SVGs — uses pure atmospheric warm radial lighting and restrained **GSAP ScrollTrigger** motion (gold rule draw, subtle desktop parallax between hero copy and portrait folio, scroll-scrubbed consultation timeline, all guarded by `prefers-reduced-motion`). Includes unobstructed face-safe portrait framing, larger mobile typography, `16px` mobile form inputs (preventing iOS Safari auto-zoom), `100dvh` drawers/lightbox, and `overflow-x-clip` across `320px–1440px+` viewports.
 
 ## 11. Maintenance Checklist
 
