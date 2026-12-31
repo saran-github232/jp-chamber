@@ -1,0 +1,111 @@
+# JP Law Chamber — Website
+
+Responsive legal information and enquiry website for **JP Law Chamber (Advocate G. John Prasad, PhD in Psychology)** in Pendurthi, Visakhapatnam, Andhra Pradesh.
+
+## 1. Project Structure
+
+```text
+john jp chamber/
+├── index.html                  # Meta tags, Open Graph, Twitter cards, LegalService JSON-LD
+├── package.json                # React 19, Vite, Tailwind CSS v4, GSAP, Three.js, Phosphor Icons
+├── vite.config.ts              # Code splitting (three-vendor, gsap-vendor, icons-vendor)
+├── PRODUCT.md                  # Durable product truth & open confirmation items
+├── DESIGN.md                   # Complete design system & token specification
+├── AUDIT_REPORT.md             # Technical, accessibility, SEO & BCI Rule 36 compliance audit
+├── TEST_REPORT.md              # Real measured verification & browser test results
+├── public/
+│   ├── favicon.svg             # JP Law Chamber crest mark
+│   ├── robots.txt              # Search crawler directives
+│   ├── sitemap.xml             # Single-page sitemap
+│   └── images/                 # 28 optimized chamber photos + ma-innovex-logo.png (kept untouched)
+│       └── thumbs/             # 28 lightweight ~7 KB thumbnails for the lightbox strip
+└── src/
+    ├── main.tsx                # Self-hosted @fontsource imports & React root
+    ├── index.css               # Tailwind v4 @theme tokens, @layer components, motion/focus rules
+    ├── App.tsx                 # Main layout shell, skip link, scroll routing
+    ├── data/
+    │   └── chamberData.ts      # Single source of truth for ALL chamber content & links
+    └── components/
+        ├── ChamberBrand.tsx    # ChamberCrest & PillButton components
+        ├── ChamberScene3D.tsx  # Lazy-loaded Three.js ambient brass sculpture
+        ├── ScrollProgress.tsx  # 2px GPU-composited reading progress indicator
+        ├── Navbar.tsx          # Utility ribbon, ScrollSpy header, accessible mobile drawer
+        ├── HeroSection.tsx     # Editorial hero split, portrait carousel, trust strip
+        ├── AboutSection.tsx    # Portrait parallax, bio, PhD card, 3 pillars
+        ├── PracticeAreasSection.tsx # Category filter (6 core default / 22 all) & live search
+        ├── ApproachSection.tsx # Marquee ribbon + scroll-scrubbed 3-step process
+        ├── GallerySection.tsx  # Curated 9→28 bento grid + swipeable accessible lightbox
+        ├── ListingReviewsSection.tsx # Official listing, gated map embed, reviews, Direct Channels
+        ├── ContactSection.tsx  # Onboarding strip, copy cards, validated WhatsApp draft form
+        ├── FaqFooter.tsx       # Accessible FAQ accordion, footer & BCI Rule 36 notice dialog
+        └── QuickActions.tsx    # Desktop post-hero dock & mobile safe-area sticky bar
+```
+
+## 2. How to Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+To create and preview a production static build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## 3. How to Update Lawyer Information
+
+Edit **`src/data/chamberData.ts`**:
+- **Name, qualification, address, phone, WhatsApp, Instagram, Maps links, hours note:** update the `CHAMBER` object.
+- **Practice areas (22 entries):** edit `PRACTICE_AREAS`. Default tab shows `'Family & matrimonial matters'`.
+- **Approach steps:** edit `APPROACH_STEPS`.
+- **Client reviews:** edit `REVIEWS` (remove or update once Advocate G. John Prasad completes BCI Rule 36 approval).
+- **FAQs:** edit `FAQS`.
+- **Structured data:** update the `<script type="application/ld+json">` block and canonical/OG URLs in `index.html` (plus `public/robots.txt` and `public/sitemap.xml`) once the final custom domain is live.
+
+## 4. How to Replace Images
+
+1. Save optimized JPEG/WebP images (`<= 1400px` wide) into `public/images/`.
+2. Save matching lightweight thumbnail copies (`~200px` wide) into `public/images/thumbs/`.
+3. Update `HERO_SLIDES` and/or `GALLERY_ITEMS` in `src/data/chamberData.ts` with descriptive `alt` text and `objectPosition` (`'top'` for portraits, `'center'` for wide shots/signboards).
+4. Replace `public/images/advocate-john-prasad.jpg` if you obtain a higher-resolution source portrait (`>= 820px` wide).
+
+## 5. How to Modify Contact Details
+
+Update `phoneDisplay`, `phoneHref`, `whatsappNumber`, `whatsappDefaultUrl`, `instagramHandle`, `instagramUrl`, `googleMapsUrl`, and `googleDirectionsUrl` in `src/data/chamberData.ts`. Also update `"telephone"` inside `index.html`'s JSON-LD block.
+
+## 6. How to Update Colors and Typography
+
+Edit the `@theme` block inside **`src/index.css`**. All components reference semantic token classes (`bg-emerald-deep`, `text-brass-deep`, `bg-parchment`, `border-parchment-border`, etc.), so updating a token updates the entire site automatically.
+- Keep `Playfair Display`, `DM Sans`, and `JetBrains Mono` imports synchronized in `src/main.tsx`.
+- Verify any new color pair maintains at least **4.5:1** contrast for normal text (`3:1` for large text).
+
+## 7. Contact Form Integration
+
+- **Current behavior:** Zero-backend, privacy-first **WhatsApp draft handoff**. After full client-side validation (name, Indian/E.164 phone, optional email format, service, future-only date, `<= 800` char summary, and acknowledgement box), it prepares a pre-filled `https://wa.me/919966542448?text=...` URL, displays a **Draft Preview** box with a **Copy draft** fallback, and opens WhatsApp for the visitor to review and tap **Send** manually.
+- Non-sensitive form inputs persist in `sessionStorage` (tab-scoped, cleared on reset) and are never sent to any server.
+- To connect a future email/CRM backend (e.g., Formspree or custom API), replace the `window.open(waUrl, ...)` handler in `src/components/ContactSection.tsx` with a real fetch call and explicit server error handling.
+
+## 8. How to Upload to Hostinger (`public_html`)
+
+1. Run `npm run build` locally to generate the static `dist/` folder.
+2. Log in to **Hostinger hPanel → Websites → File Manager**.
+3. Open `public_html/` (back up any existing files first).
+4. Upload the **contents** of `dist/` (not the `dist` folder itself) directly into `public_html/`:
+   - `index.html`
+   - `favicon.svg`
+   - `robots.txt`
+   - `sitemap.xml`
+   - `assets/`
+   - `images/`
+5. Ensure HTTPS/SSL is enabled in Hostinger, then update `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, `robots.txt`, and `sitemap.xml` to your final live domain and rebuild.
+6. Test the live URL on both mobile and desktop (`/` loads cleanly; anchors `#about`, `#services`, `#contact` work smoothly).
+
+## 9. Maintenance Checklist
+
+- Confirm daily consultation hours, official email address, and Bar Council enrolment details with Advocate G. John Prasad and update `src/data/chamberData.ts`.
+- Complete Advocate G. John Prasad's formal review of public Google review excerpts and gallery permissions under **Bar Council of India Rule 36**.
+- Periodically run `npm audit` and `npm run build` before publishing updates.
+- Do not add fabricated ratings, win rates, or legal advice statements.

@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Impeccable local / runtime files (keep PRODUCT.md, DESIGN.md, config.json, critique/, audit/)
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/live/runtime/
+
+# Logs & OS junk
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.tmp

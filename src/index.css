@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Brand Palette — JP Law Chamber (Emerald, Antique Brass, Warm Parchment) */
+  --color-emerald-abyss: #081f1a;
+  --color-emerald-well: #09221d;
+  --color-emerald-deep: #0b2923;
+  --color-emerald-rich: #123d32;
+  --color-emerald-surface: #1b5143;
+
+  --color-brass: #c7a76c;
+  --color-brass-light: #d4b77d;
+  --color-brass-pale: #e6c98d;
+  --color-brass-border: #a47b38;
+  --color-brass-deep: #7a5921;
+
+  --color-parchment: #f8f5ed;
+  --color-parchment-warm: #ede7da;
+  --color-parchment-divider: #eae3d5;
+  --color-parchment-border: #d9d0bd;
+  --color-parchment-map: #e5dec9;
+  --color-parchment-hairline: #dcd5c7;
+  --color-surface: #fdfbf6;
+
+  /* Consolidated Text & Foreground Tokens (WCAG AA checked) */
+  --color-ink: #252b29;
+  --color-ink-secondary: #3c4941;
+  --color-ink-muted: #535a53;
+  --color-placeholder: #687068;
+
+  /* Light-on-Dark Foreground Tints (consolidated from near-duplicate mints) */
+  --color-mint-pale: #dce5de;
+  --color-mint-soft: #d2ddd5;
+  --color-mint-muted: #c3cec5;
+  --color-mint-dim: #b8c7be;
+
+  /* Semantic Action & Status Tokens */
+  --color-whatsapp: #1c7c54;
+  --color-whatsapp-hover: #166544;
+  --color-danger: #9f2f2d;
+  --color-danger-bg: #fdebec;
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  ::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-deep);
+    outline-offset: 2px;
+  }
+
+  .surface-dark :focus-visible {
+    outline-color: var(--color-brass-pale);
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+}
+
+@layer components {
+  .bezel-light {
+    background: rgba(11, 41, 35, 0.03);
+    border: 1px solid rgba(11, 41, 35, 0.1);
+    padding: 6px;
+    border-radius: 1.25rem;
+  }
+
+  .bezel-light-core {
+    background: var(--color-surface);
+    border: 1px solid rgba(217, 208, 189, 0.78);
+    border-radius: calc(1.25rem - 6px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px -18px rgba(11, 41, 35, 0.14);
+  }
+
+  .bezel-dark {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(199, 167, 108, 0.25);
+    padding: 6px;
+    border-radius: 1.25rem;
+  }
+
+  .bezel-dark-core {
+    background: rgba(18, 61, 50, 0.72);
+    border: 1px solid rgba(199, 167, 108, 0.2);
+    border-radius: calc(1.25rem - 6px);
+    box-shadow: inset 0 1px 0 rgba(230, 201, 141, 0.12);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: 80;
+    background: var(--color-emerald-deep);
+    color: var(--color-parchment);
+    border: 2px solid var(--color-brass);
+    border-radius: 9999px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: top 180ms ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+.ease-chamber {
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-parchment-warm);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-emerald-surface);
+  border-radius: 9999px;
+  border: 2px solid var(--color-parchment-warm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-emerald-deep);
+}
+
+@keyframes chamber-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-chamber-marquee {
+  display: flex;
+  width: max-content;
+  animation: chamber-marquee 44s linear infinite;
+}
+
+.animate-chamber-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chamber-marquee {
+    animation: none;
+  }
+}
