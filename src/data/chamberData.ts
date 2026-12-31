@@ -1,4 +1,15 @@
-﻿export const CHAMBER = {
+﻿const env = import.meta.env;
+const phoneDisplay = env.VITE_CHAMBER_PHONE?.trim() || '+91 99665 42448';
+const phoneE164 = env.VITE_CHAMBER_PHONE_E164?.trim() || '+919966542448';
+const whatsappNumber = (env.VITE_CHAMBER_WHATSAPP_NUMBER?.trim() || '919966542448').replace(/\D/g, '');
+const instagramHandle = env.VITE_CHAMBER_INSTAGRAM_HANDLE?.trim() || '@_johnprasad_';
+const instagramUrlRaw = env.VITE_CHAMBER_INSTAGRAM_URL?.trim() || 'https://www.instagram.com/_johnprasad_/';
+const instagramUrl = /^https:\/\//i.test(instagramUrlRaw)
+  ? instagramUrlRaw
+  : 'https://www.instagram.com/_johnprasad_/';
+const siteUrl = env.VITE_SITE_URL?.trim() || 'https://saran-github232.github.io/jp-chamber/';
+
+export const CHAMBER = {
   name: 'JP Law Chamber',
   advocate: 'Advocate G. John Prasad',
   credential: 'PhD in Psychology',
@@ -8,13 +19,14 @@
   region: 'Andhra Pradesh, India',
   address:
     'JP Law Chamber, Opposite Rythu Bazaar, Sarada Nagar, Karmika Nagar, Pendurthi, Chinnamusidivada, Andhra Pradesh 531173',
-  phoneDisplay: '+91 99665 42448',
-  phoneHref: 'tel:+919966542448',
-  whatsappNumber: '919966542448',
+  phoneDisplay,
+  phoneHref: `tel:${phoneE164}`,
+  whatsappNumber,
   whatsappDefaultUrl:
-    'https://wa.me/919966542448?text=Hello%20JP%20Law%20Chamber%2C%20I%20would%20like%20to%20make%20a%20general%20enquiry.',
-  instagramHandle: '@_johnprasad_',
-  instagramUrl: 'https://www.instagram.com/_johnprasad_/',
+    `https://wa.me/${whatsappNumber}?text=Hello%20JP%20Law%20Chamber%2C%20I%20would%20like%20to%20make%20a%20general%20enquiry.`,
+  instagramHandle,
+  instagramUrl,
+  email: env.VITE_CHAMBER_EMAIL?.trim() || '',
   googleMapsUrl:
     'https://www.google.com/maps/place/JP+Law+Chamber/@17.8104474,83.2105463,16z/data=!4m8!3m7!1s0x3a3967c0d15aaa7b:0x923aceaeac0503d3!8m2!3d17.8093085!4d83.2081645!9m1!1b1!16s%2Fg%2F11x373p43v?entry=ttu',
   googleDirectionsUrl:
@@ -25,7 +37,7 @@
   hoursNote:
     'Consultation hours vary and are not listed online. Please call or message on WhatsApp to confirm timing before visiting in person or requesting a phone/online discussion.',
   licenseUrl: 'https://github.com/saran-github232/jp-chamber/blob/main/LICENSE',
-  siteUrl: 'https://saran-github232.github.io/jp-chamber/',
+  siteUrl,
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

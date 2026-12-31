@@ -9,6 +9,10 @@ dist/
 .env
 .env.local
 .env.*.local
+!.env.example
+
+# Vercel local project link
+.vercel
 
 # Impeccable local / runtime files (keep PRODUCT.md, DESIGN.md, config.json, critique/, audit/)
 .impeccable/config.local.json
